@@ -29,6 +29,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -188,6 +190,46 @@ private fun SettingsScreenContent(
         navigateBack = onNavigateBack
     ) { innerPadding ->
         LibreFitLazyColumn(innerPadding = innerPadding) {
+            // AbraFit: in-app updates
+            item { HeadlineText(text = "Actualizaciones") }
+
+            item {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val scope = androidx.compose.runtime.rememberCoroutineScope()
+                val updateState by org.librefit.update.Updater.state.collectAsState()
+                var checking by remember { mutableStateOf(false) }
+                var lastResult by remember { mutableStateOf<String?>(null) }
+                val version = remember {
+                    context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+                }
+                SettingItem(
+                    onClick = {
+                        if (!checking) {
+                            checking = true
+                            lastResult = null
+                            scope.launch {
+                                val asked = org.librefit.update.Updater.checkNow(context)
+                                checking = false
+                                lastResult = when {
+                                    !asked -> "No se pudo conectar con GitHub. Revisa tu internet."
+                                    org.librefit.update.Updater.state.value is org.librefit.update.UpdateState.Available -> null
+                                    else -> "Ya tienes la versión más reciente."
+                                }
+                            }
+                        }
+                    },
+                    icon = painterResource(R.drawable.ic_refresh),
+                    settingName = "Buscar actualizaciones",
+                    settingDesc = when {
+                        checking -> "Buscando…"
+                        updateState is org.librefit.update.UpdateState.Available ->
+                            "Hay una versión nueva: " + (updateState as org.librefit.update.UpdateState.Available).info.versionName
+                        lastResult != null -> "AbraFit $version · $lastResult"
+                        else -> "AbraFit $version · se revisa sola cada minuto"
+                    }
+                )
+            }
+
             item { HeadlineText(text = stringResource(id = R.string.appearance)) }
 
             item {
