@@ -1,0 +1,142 @@
+# AbraFit release pipeline (same idea as Exynos): pushing a change of abraFitVersion in
+# app/build.gradle.kts to main builds the APK, signs it with the AbraFit key and publishes it as the
+# GitHub release v<version>, with small update patches from the last releases. The app's own updater
+# (org.librefit.update.Updater) finds it within a minute and installs it without leaving the app.
+# A push that leaves the version as it is releases nothing. Actions › Release › Run workflow is a
+# dry run: it builds the APK and keeps it as the run's artifact.
+#
+# Secrets: ABRAFIT_KEYSTORE_BASE64, ABRAFIT_KEYSTORE_PASSWORD, ABRAFIT_KEY_ALIAS, ABRAFIT_KEY_PASSWORD
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Is there a new version?
+    runs-on: ubuntu-24.04
+    outputs:
+      release: ${{ steps.g.outputs.release }}
+      version: ${{ steps.g.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        run: |
+          v="$(sed -n 's/^val abraFitVersion = "\(.*\)"$/\1/p' app/build.gradle.kts)"
+          echo "version=$v" >>"$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" != push ]; then echo "release=true" >>"$GITHUB_OUTPUT"; exit 0; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$v" >/dev/null 2>&1; then
+            echo "v$v is already released: nothing to do." >>"$GITHUB_STEP_SUMMARY"
+            echo "release=false" >>"$GITHUB_OUTPUT"
+          else
+            echo "v$v is new: releasing it." >>"$GITHUB_STEP_SUMMARY"
+            echo "release=true" >>"$GITHUB_OUTPUT"
+          fi
+
+  apk:
+    name: APK
+    needs: gate
+    if: needs.gate.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.gate.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ABRAFIT_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Missing the ABRAFIT_KEYSTORE_BASE64 secret: a release must be signed with the AbraFit key"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d >"$RUNNER_TEMP/abrafit.jks"
+          echo "ABRAFIT_KEYSTORE=$RUNNER_TEMP/abrafit.jks" >>"$GITHUB_ENV"
+
+      - name: Build
+        env:
+          ABRAFIT_KEYSTORE_PASSWORD: ${{ secrets.ABRAFIT_KEYSTORE_PASSWORD }}
+          ABRAFIT_KEY_ALIAS: ${{ secrets.ABRAFIT_KEY_ALIAS }}
+          ABRAFIT_KEY_PASSWORD: ${{ secrets.ABRAFIT_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk "dist/abrafit-$VERSION.apk"
+
+      - name: Check signature
+        run: |
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner"
+          "$apksigner" verify --print-certs "dist/abrafit-$VERSION.apk" | tee -a "$GITHUB_STEP_SUMMARY"
+          if "$apksigner" verify --print-certs "dist/abrafit-$VERSION.apk" | grep -q "CN=Android Debug"; then
+            echo "::error::signed with the debug key"; exit 1
+          fi
+
+      # Small patches from the last releases: the app downloads a few MB instead of the whole APK
+      - name: Update patches
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m pip install --break-system-packages bsdiff4
+          for tag in $(gh release list --exclude-drafts --limit 4 --json tagName --jq '.[].tagName'); do
+            old="${tag#v}"
+            [ "$old" = "$VERSION" ] && continue
+            (
+              gh release download "$tag" --pattern "abrafit-$old.apk" --dir "$RUNNER_TEMP/old-$old" --clobber || exit 0
+              python3 scripts/make-delta.py "$RUNNER_TEMP/old-$old/abrafit-$old.apk" "dist/abrafit-$VERSION.apk" \
+                "dist/abrafit-$old-to-$VERSION.delta" || echo "::warning::no patch from $old"
+            ) &
+          done
+          wait
+          ls -l dist >>"$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-apk
+          path: dist/*
+
+      - name: Remove the release key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/abrafit.jks"
+
+  release:
+    name: GitHub Release
+    needs: [gate, apk]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-apk
+          path: dist
+      - name: Publish the release
+        run: |
+          tag="v${{ needs.gate.outputs.version }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --latest --title "AbraFit $tag" --generate-notes -- dist/*
+          fi

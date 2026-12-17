@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AbraFit icon: original design, replaces the LibreFit logo (trademark) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M39,76 L54,32 L69,76"
+        android:strokeColor="#FF5B2E" android:strokeWidth="9"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
+    <path android:pathData="M37,61 L71,61"
+        android:strokeColor="#F2F2F3" android:strokeWidth="4" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M31,53 L35,53 Q37,53 37,55 L37,67 Q37,69 35,69 L31,69 Q29,69 29,67 L29,55 Q29,53 31,53 Z" android:fillColor="#F2F2F3"/>
+    <path android:pathData="M73,53 L77,53 Q79,53 79,55 L79,67 Q79,69 77,69 L73,69 Q71,69 71,67 L71,55 Q71,53 73,53 Z" android:fillColor="#F2F2F3"/>
+</vector>

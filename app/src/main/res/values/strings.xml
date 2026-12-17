@@ -1,0 +1,667 @@
+<!--
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  ~ Copyright (c) 2024-2026. The LibreFit Contributors
+  ~
+  ~ LibreFit is subject to additional terms covering author attribution and trademark usage;
+  ~ see the ADDITIONAL_TERMS.md and TRADEMARK_POLICY.md files in the project root.
+  -->
+
+<resources>
+    <string name="app_name" translatable="false">AbraFit</string>
+    <string name="app_name_first_part" translatable="false">Abra</string>
+    <string name="app_name_second_part" translatable="false">Fit</string>
+
+    <!--Navigation-->
+    <string name="home">Home</string>
+    <string name="profile">Profile</string>
+    <string name="settings">Settings</string>
+    <string name="about">About</string>
+    <string name="add_exercise">Add exercise</string>
+    <string name="more_options">More options</string>
+    <string name="navigate_back">Back to the previous screen</string>
+    <string name="library">Library</string>
+
+
+
+    <!--About screen-->
+    <string name="open">Open</string>
+    <string name="copy">Copy</string>
+    <string name="support_project">Support the project</string>
+    <string name="donate">Donate</string>
+    <string name="contribute">Contribute</string>
+    <string name="info">Info</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_desc">LibreFit cannot access the Internet. This means user data never leaves the device.</string>
+    <string name="website">Website</string>
+    <string name="source_code">Source code</string>
+    <string name="license">License</string>
+    <string name="license_desc">LibreFit is licensed under the GNU General Public License v3.0 (GPL-3).</string>
+    <string name="url_source_code" translatable="false">https://github.com/LibreFitOrg/LibreFit</string>
+    <string name="url_privacy" translatable="false">https://librefit.org/privacy</string>
+    <string name="url_website" translatable="false">https://librefit.org</string>
+    <string name="contributors">Contributors</string>
+    <string name="url_IamDg" translatable="false">https://github.com/IamDg</string>
+    <string name="IamDg" translatable="false">IamDg</string>
+    <string name="founder">Founder</string>
+    <string name="translators">Translators</string>
+    <string name="contributed_to">Contributed to: </string>
+    <string name="contributed_to_language">Contributed to: %1$s</string>
+    <string name="view_online_version">View online version</string>
+    <string name="url_gpl3" translatable="false">https://www.gnu.org/licenses/gpl-3.0.en.html#license-text</string>
+    <string name="github" translatable="false">GitHub</string>
+    <string name="version">Version</string>
+    <string name="version_name">Version: %1$s</string>
+    <string name="dependencies">Dependencies</string>
+    <string name="lets_build_it_together">Let\'s build it together</string>
+    <string name="tutorial_desc">Learn how to create routines and track your workouts.</string>
+    <string name="donators">Donators</string>
+    <string name="codeberg" translatable="false">Codeberg</string>
+    <string name="url_source_code_codeberg" translatable="false">https://codeberg.org/LibreFitOrg/LibreFit</string>
+
+    <!-- username and url of donators, contributors and translators -->
+    <string name="doen1el" translatable="false">doen1el</string>
+    <string name="url_doen1el" translatable="false">https://github.com/doen1el</string>
+    <string name="mwesten" translatable="false">mwesten</string>
+    <string name="url_mwesten" translatable="false">https://github.com/mwesten</string>
+    <string name="kid1412621" translatable="false">kid1412621</string>
+    <string name="url_kid1412621" translatable="false">https://github.com/kid1412621</string>
+    <string name="VA5H_One" translatable="false">VA5H-One</string>
+    <string name="url_VA5H_One" translatable="false">https://github.com/VA5H-One</string>
+    <string name="FlashyGhost" translatable="false">FlashyGhost</string>
+    <string name="Odweta" translatable="false">Odweta</string>
+    <string name="dpusceddu" translatable="false">dpusceddu</string>
+    <string name="url_dpusceddu" translatable="false">https://github.com/dpusceddu</string>
+    <string name="b3nj5m1n" translatable="false">b3nj5m1n</string>
+    <string name="url_b3nj5m1n" translatable="false">https://github.com/b3nj5m1n</string>
+    <string name="jakedevs" translatable="false">jakedevs</string>
+    <string name="url_debianite65" translatable="false">https://github.com/debianite65</string>
+    <string name="debianite65" translatable="false">debianite65</string>
+    <string name="the_blue_blurr" translatable="false">The Blue Blurr</string>
+    <string name="AhmedAwad7" translatable="false">AhmedAwad7</string>
+    <string name="url_AhmedAwad7" translatable="false">https://github.com/AhmedAwad7</string>
+    <string name="b0saleh" translatable="false">b0saleh</string>
+    <string name="url_b0saleh" translatable="false">https://github.com/b0saleh</string>
+    <string name="miguelsoaresouza8_droid" translatable="false">miguelsoaresouza8-droid</string>
+    <string name="url_miguelsoaresouza8_droid" translatable="false">https://github.com/miguelsoaresouza8-droid</string>
+    <string name="DoubleCheddarBurger" translatable="false">DoubleCheddarBurger</string>
+    <string name="url_DoubleCheddarBurger" translatable="false">https://github.com/DoubleCheddarBurger</string>
+    <string name="Spartang_117" translatable="false">Spartang-117</string>
+    <string name="url_Spartang_117" translatable="false">https://github.com/Spartang-117</string>
+    <string name="josé_m" translatable="false">josé m</string>
+    <string name="raihankr" translatable="false">raihankr</string>
+    <string name="url_raihankr" translatable="false">https://github.com/raihankr</string>
+    <string name="SelwynDO" translatable="false">SelwynDO</string>
+    <string name="url_SelwynDO" translatable="false">https://github.com/SelwynDO</string>
+    <string name="SilentCoderHere" translatable="false">SilentCoderHere</string>
+    <string name="url_SilentCoderHere" translatable="false">https://github.com/SilentCoderHere</string>
+    <string name="UnknownLi" translatable="false">UnknownLi</string>
+    <string name="xorodev" translatable="false">xorodev</string>
+    <string name="url_xorodev" translatable="false">https://github.com/xorodev</string>
+    <string name="johncorea580_crypto" translatable="false">johncorea580-crypto</string>
+    <string name="url_johncorea580_crypto" translatable="false">https://github.com/johncorea580-crypto</string>
+    <string name="theswordsgame" translatable="false">theswordsgame</string>
+    <string name="ylconion" translatable="false">ylconion</string>
+    <string name="url_ylconion" translatable="false">https://github.com/ylconion</string>
+    <string name="zei_dan" translatable="false">zei dan</string>
+    <string name="url_zei_dan" translatable="false">https://github.com/bakamake</string>
+    <string name="Robin_Schanbacher" translatable="false">Robin Schanbacher</string>
+    <string name="url_Robin_Schanbacher" translatable="false">https://github.com/RobinS-T470s</string>
+    <string name="sprivaq" translatable="false">sprivaq</string>
+    <string name="url_sprivaq" translatable="false">https://github.com/sprivaq</string>
+    <string name="Safi_Ullah" translatable="false">Safi Ullah</string>
+    <string name="url_Safi_Ullah" translatable="false">https://github.com/Safi-Ullah-1060</string>
+    <string name="dzjulis" translatable="false">джулис</string>
+    <string name="url_dzjulis" translatable="false">https://github.com/vuichka</string>
+    <string name="Jae_Hyuk_Lee" translatable="false">Jae Hyuk Lee</string>
+    <string name="Semprista" translatable="false">Semprista</string>
+    <string name="url_Semprista" translatable="false">https://github.com/Semprista</string>
+    <string name="mister_bum" translatable="false">mister-bum</string>
+    <string name="url_mister_bum" translatable="false">https://github.com/mister-bum</string>
+    <string name="BigP0tato" translatable="false">BigP0tato</string>
+    <string name="url_BigP0tato" translatable="false">https://github.com/B1gP0tato</string>
+    <string name="Jent1357" translatable="false">Jent1357</string>
+    <string name="url_Jent1357" translatable="false">https://github.com/Jent1357</string>
+    <string name="Ahmedbd23" translatable="false">Ahmedbd23</string>
+    <string name="url_Ahmedbd23" translatable="false">https://github.com/Ahmedbd23</string>
+    <string name="tomel51733" translatable="false">tomel51733</string>
+    <string name="T_Silverspoon" translatable="false">T-Silverspoon</string>
+    <string name="url_T_Silverspoon" translatable="false">https://github.com/T-Silverspoon</string>
+    <string name="ByYeah" translatable="false">ByYeah</string>
+    <string name="url_ByYeah" translatable="false">https://github.com/ByYeah</string>
+    <string name="VanemKrAu" translatable="false">VanemKrAu</string>
+    <string name="url_VanemKrAu" translatable="false">https://github.com/VanemKrAu</string>
+    <string name="UbioZur" translatable="false">UbioZur</string>
+    <string name="url_UbioZur" translatable="false">https://github.com/UbioZur</string>
+    <string name="malespiaut" translatable="false">malespiaut</string>
+    <string name="url_malespiaut" translatable="false">https://github.com/malespiaut</string>
+    <string name="zhx000" translatable="false">zhx000</string>
+    <string name="url_zhx000" translatable="false">https://github.com/zhx000</string>
+    <string name="Miles_Espadoto" translatable="false">Miles Espadoto</string>
+    <string name="vinitdrk" translatable="false">vinitdrk</string>
+    <string name="url_vinitdrk" translatable="false">https://github.com/vinitdrk</string>
+    <string name="Jahn_Andreas" translatable="false">Jahn Andreas</string>
+    <string name="hyperion51" translatable="false">hyperion</string>
+    <string name="url_hyperion51" translatable="false">https://github.com/hyperioncodes</string>
+    <string name="joncasagrande" translatable="false">joncasagrande</string>
+    <string name="url_joncasagrande" translatable="false">https://github.com/joncasagrande</string>
+    <string name="lotation" translatable="false">lotation</string>
+    <string name="url_lotation" translatable="false">https://github.com/lotation</string>
+    <string name="WinnerWind" translatable="false">WinnerWind</string>
+    <string name="url_WinnerWind" translatable="false">https://github.com/WinnerWind</string>
+    <string name="Rajesh_Ranmara" translatable="false">Rajesh Ranmara</string>
+    <string name="alexis_charp" translatable="false">alexischarp</string>
+    <string name="url_alexis_charp" translatable="false">https://github.com/alexischarp</string>
+    <string name="allddd" translatable="false">allddd</string>
+    <string name="url_allddd" translatable="false">https://github.com/allddd</string>
+    <string name="N4ü" translatable="false">N4ü</string>
+
+
+    <!--Before saving screen-->
+    <string name="unlink_routine_question">Unlink routine?</string>
+    <string name="unlink_routine_text">Linking routines allows to measure progress of workouts over time. If you unlink this workout from a routine, the latter will not be deleted and any workout linked to that routine will remain unchanged. The unlink will affect only the current workout.</string>
+    <string name="overview">Overview</string>
+    <string name="statistics">Statistics</string>
+    <string name="volume">Volume</string>
+    <string name="total_sets">Total sets</string>
+    <string name="completed_sets">Completed sets</string>
+    <string name="exercises">Exercises</string>
+    <string name="routine">Routine</string>
+    <string name="creation_date">Creation date</string>
+    <string name="label_when">When</string>
+    <string name="select_date">Select date</string>
+    <string name="update_routine_question">Update routine?</string>
+    <string name="update_routine_text">The linked routine will be updated with the values of the completed sets of this workout, so you will find them the next time you start it.</string>
+
+    <!--Edit exercise screen-->
+    <string name="create_exercise">Create exercise</string>
+    <string name="edit_exercise">Edit exercise</string>
+
+
+    <!--Edit workout screen-->
+    <string name="start_adding_exercises">Start by adding an exercise to your routine</string>
+    <string name="exit_create_routine">Are you sure you want to quit? Your routine won\'t be saved</string>
+    <string name="title">Title</string>
+    <string name="set">Set</string>
+    <string name="reps">Reps</string>
+    <string name="bodyweight">Bodyweight</string>
+    <string name="load_only">Load only</string>
+    <string name="bodyweight_with_load">Bodyweight with load</string>
+    <string name="load">Load</string>
+    <string name="add_set">Add set</string>
+    <string name="notes">Notes</string>
+    <string name="title_cannot_be_empty">Title cannot be empty</string>
+    <string name="title_length_exceeded_30">Title cannot exceed 30 characters</string>
+    <string name="edit_routine">Edit routine</string>
+    <string name="edit_workout">Edit workout</string>
+    <string name="quit_routine_creation_question">Quit routine creation?</string>
+    <string name="warning_delete_exercise_from_routine">Warning! Deleting exercises from existing routines will unlink all exercises of derivative workouts.</string>
+    <string name="reorder">Reorder</string>
+
+
+    <!-- Error screen-->
+    <string name="application_encountered_error">The application has encountered an unexpected error</string>
+    <string name="restart_app">Restart</string>
+    <string name="crash_log">Crash log</string>
+    <string name="report_github">Report on GitHub</string>
+    <string name="url_github_search_issue" translatable="false">https://github.com/LibreFitOrg/LibreFit/issues?q=</string>
+    <string name="stack_trace_not_available">Stack trace not available</string>
+
+
+    <!--Exercises screen-->
+    <string name="quit_adding_exercises_question">Quit adding exercises?</string>
+    <string name="quit_adding_exercises_text">Are you sure you want to quit? Your selected exercises won\'t be added</string>
+    <string name="search_exercise_field">Search for an exercise</string>
+    <string name="no_exercise_found">No exercise found</string>
+    <string name="filters">Filters</string>
+    <string name="warning">Warning</string>
+
+
+    <!--Home screen-->
+    <string name="your_routines">Your routines</string>
+    <string name="start_empty_workout">Start empty workout</string>
+    <string name="create_routine">Create routine</string>
+    <string name="start_routine">Start routine</string>
+    <string name="confirm_delete">Are you certain you want to delete this? This action cannot be reversed.</string>
+    <string name="start_creating_routine">Start by creating a new routine</string>
+    <string name="resume_workout">Resume workout</string>
+    <string name="discard_running_workout_question">Discard running workout?</string>
+    <string name="delete_running_workout_text">Are you sure you want to discard this unsaved, ongoing workout? This action cannot be undone.</string>
+    <string name="discard_running_workout_and_select_routine_text">To start this routine, the current unsaved, ongoing workout has to be dismissed. Are you sure you want to discard it? This action cannot be undone.</string>
+
+
+    <!--Info workout screen-->
+    <string name="past_workouts">Past workouts</string>
+    <string name="delete_workout_question">Delete workout?</string>
+    <string name="delete_workout_text">Are you sure you want to delete this workout? This action cannot be undone</string>
+    <string name="delete_routine_question">Delete routine?</string>
+    <string name="delete_routine_text">Are you sure you want to delete this routine? This action cannot be undone</string>
+    <string name="open_this_routine">Open this routine</string>
+    <string name="linked_routine">Linked routine</string>
+
+
+    <!-- Info exercise screen-->
+    <string name="details">Details</string>
+    <string name="force">Force</string>
+    <string name="level">Level</string>
+    <string name="mechanic">Mechanic</string>
+    <string name="equipment">Equipment</string>
+    <string name="category">Category</string>
+    <string name="muscles">Muscles</string>
+    <string name="primary_muscles">Primary muscles</string>
+    <string name="secondary_muscles">Secondary muscles</string>
+    <string name="instructions">Instructions</string>
+    <string name="history">History</string>
+    <string name="best_time">Best time</string>
+    <string name="total_time">Total time</string>
+    <string name="heaviest_weight">Heaviest weight</string>
+    <string name="best_set_volume">Best set volume</string>
+    <string name="total_volume">Total volume</string>
+    <string name="total_reps">Total reps</string>
+    <string name="session_reps">Session reps</string>
+    <string name="most_reps">Most reps</string>
+    <string name="session_volume">Session volume</string>
+    <string name="one_rep_max">One rep max</string>
+    <string name="second_abbreviation">s</string>
+    <string name="delete_exercise_from_dataset">Delete exercise from dataset?</string>
+    <string name="delete_exercise_from_dataset_desc">Warning: all associated exercises will be deleted! This action cannot be reversed.</string>
+    <string name="ai_images_warning">⚠️ AI generated images are continuously reviewed but may contain inaccuracies and/or artifacts. For a more accurate exercise description, see the relative instructions.</string>
+    <string name="hide">Hide</string>
+    <string name="show">Show</string>
+
+
+    <!--Measurement screen-->
+    <string name="body_weight">Body weight</string>
+    <string name="fat_mass">Fat mass</string>
+    <string name="lean_mass">Lean mass</string>
+    <string name="past_measurement">Past measurement</string>
+    <string name="new_measurement">New measurement</string>
+    <string name="edit_measurement">Edit measurement</string>
+    <string name="delete_measurement_question">Delete measurement?</string>
+    <string name="delete_measurement_text">Are you sure you want to delete this measurement? This action cannot be undone</string>
+
+
+    <!--Permission request screen-->
+    <string name="before_starting_the_workout">Before starting the workout</string>
+    <string name="best_experience_permissions">For the best experience in LibreFit, the following permission has to be granted:</string>
+    <string name="notifications_permission">Notifications</string>
+    <string name="notifications_permission_desc">It allows to send notifications about the ongoing workouts and rest intervals.</string>
+    <string name="app_works_without_permission">The app will work even without this permission.</string>
+    <string name="dont_ask_again">Don\'t ask again</string>
+    <string name="skip_for_now">Skip for now</string>
+    <string name="label_continue">Continue</string>
+    <string name="notifications_permission_permanently_denied_desc">Notifications are blocked. Please enable them in system settings to receive workout updates.</string>
+    <string name="open_settings">Open Settings</string>
+
+
+    <!--Profile screen-->
+    <string name="coming_soon">Coming soon</string>
+    <string name="your_workouts">Your workouts</string>
+    <string name="finished_on">Finished on</string>
+    <string name="duration">Duration</string>
+    <string name="nothing_to_show">Nothing to show yet</string>
+    <string name="measurements">Measurements</string>
+    <string name="calendar">Calendar</string>
+    <string name="min">min</string>
+    <string name="week_streak">Week streak:</string>
+    <string name="start_completing_workout">Start by completing a workout</string>
+
+
+    <!-- Privacy screen-->
+    <string name="privacy">Privacy</string>
+    <string name="privacy_notice">Privacy notice</string>
+    <string name="privacy_notice_summary">LibreFit provides **maximum privacy** as it **cannot access the Internet**. In addition, all permissions are **optional** and do not allow data collection.</string>
+    <string name="privacy_notice_optional_perm">Optional permissions</string>
+    <string name="privacy_notice_notification_perm">**Notifications**: This permission allows the app to send notifications about your ongoing workout sessions and alerts when rest periods are over.</string>
+    <string name="privacy_notice_default_perm">Permission granted by default</string>
+    <string name="privacy_notice_foreground_perm">**Foreground Service**: This permission is automatically granted when LibreFit is installed and this allows it to run in the foreground during a workout.</string>
+
+    <!-- Workout screen -->
+    <string name="workout">Workout</string>
+    <string name="quit_workout_question">Quit workout?</string>
+    <string name="quit_workout_text">Are you sure you want to quit? Your workout won\'t be saved</string>
+    <string name="resume">Resume</string>
+    <string name="pause">Pause</string>
+    <string name="add_to_empty_workout">Start by adding an exercise to your workout</string>
+    <string name="elapsed_time">Elapsed time</string>
+    <string name="new_workout">New workout</string>
+    <string name="delete_exercise_question">Delete exercise?</string>
+
+
+    <!--Settings screen-->
+    <string name="appearance">Appearance</string>
+    <string name="theme">Theme</string>
+    <string name="follow_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="material_you">Material You</string>
+    <string name="dynamic_color_disabled">Dynamic colors disabled</string>
+    <string name="dynamic_color_enabled">Dynamic colors enabled</string>
+    <string name="keep_screen_on">Keep screen on</string>
+    <string name="screen_on_desc">Screen stays on during workout</string>
+    <string name="screen_off_desc">Screen does not stay on during workout</string>
+    <string name="settings_general">General</string>
+    <string name="rest_timer_sound">Rest timer sound</string>
+    <string name="rest_timer_sound_on_desc">Play a sound when rest timer ends</string>
+    <string name="rest_timer_sound_off_desc">Rest timer alerts will be silent</string>
+    <string name="stick_status_bar">Stick status bar</string>
+    <string name="stick_status_bar_desc">The status bar of ongoing workout will be stuck at the top of the screen</string>
+    <string name="not_stick_status_bar_desc">The status bar of ongoing workout won\'t be stuck at the top of the screen</string>
+    <string name="use_scroll_wheel_for_input">Use scroll wheel for input</string>
+    <string name="use_scroll_wheel_for_input_desc">Use a scrollable wheel to select values and time.</string>
+    <string name="not_use_scroll_wheel_for_input_desc">Type values directly using the keyboard instead of the scroll wheel.</string>
+    <string name="dismiss_scroll_wheel_automatically">Dismiss scroll wheel automatically</string>
+    <string name="dismiss_scroll_wheel_automatically_desc">The scroll wheel will be dismissed automatically.</string>
+    <string name="dismiss_scroll_wheel_manually_desc">The scroll wheel will have to be dismissed manually.</string>
+    <string name="show_images">Show images</string>
+    <string name="hide_images_desc">Images of exercises will be hidden</string>
+    <string name="show_images_desc">Images of exercises will be shown</string>
+    <string name="update_routine_after_workout">Update routine after workout</string>
+    <string name="dont_update">Don\'t update</string>
+    <string name="always_update">Always update</string>
+    <string name="always_ask">Always ask</string>
+    <string name="settings_location">Location</string>
+    <string name="unit_system">Unit system</string>
+    <string name="metric">Metric</string>
+    <string name="imperial">Imperial</string>
+
+    <!--- Languages -->
+    <string name="language">Language</string>
+    <string name="language_english_nt" translatable="false">English</string>
+    <string name="language_english">English</string>
+    <string name="language_italian_nt" translatable="false">Italiano</string>
+    <string name="language_italian">Italian</string>
+    <string name="language_german_nt" translatable="false">Deutsch</string>
+    <string name="language_german">German</string>
+    <string name="language_dutch_nt" translatable="false">Nederlands</string>
+    <string name="language_dutch">Dutch</string>
+    <string name="language_czech_nt" translatable="false">Čeština</string>
+    <string name="language_czech">Czech</string>
+    <string name="language_spanish_nt" translatable="false">Español</string>
+    <string name="language_spanish">Spanish</string>
+    <string name="language_chinese_simplified_nt" translatable="false">简体中文</string>
+    <string name="language_chinese_simplified">Chinese simplified</string>
+    <string name="language_brazilian_portuguese_nt" translatable="false">Português (Brasil)</string>
+    <string name="language_brazilian_portuguese">Brazilian portuguese</string>
+    <string name="language_arabic_nt" translatable="false">العربية</string>
+    <string name="language_arabic">Arabic</string>
+    <string name="language_catalan_nt" translatable="false">Català</string>
+    <string name="language_catalan">Catalan</string>
+    <string name="language_french_nt" translatable="false">Français</string>
+    <string name="language_french">French</string>
+    <string name="language_hindi_nt" translatable="false">हिंदी</string>
+    <string name="language_hindi">Hindi</string>
+    <string name="language_indonesian_nt" translatable="false">Bahasa Indonesia</string>
+    <string name="language_indonesian">Indonesian</string>
+    <string name="language_ukrainian_nt" translatable="false">українська</string>
+    <string name="language_ukrainian">Ukrainian</string>
+    <string name="language_polish_nt" translatable="false">Polski</string>
+    <string name="language_polish">Polish</string>
+    <string name="language_urdu_nt" translatable="false">اُردُو</string>
+    <string name="language_urdu">Urdu</string>
+    <string name="language_russian_nt" translatable="false">Русский</string>
+    <string name="language_russian">Russian</string>
+    <string name="language_korean_nt" translatable="false">한국어</string>
+    <string name="language_korean">Korean</string>
+    <string name="language_swedish_nt" translatable="false">Svenska</string>
+    <string name="language_swedish">Swedish</string>
+    <string name="language_portuguese_nt" translatable="false">Português</string>
+    <string name="language_portuguese">Portuguese</string>
+
+    <!-- Statistics screen-->
+    <string name="past">Past</string>
+    <string name="past_week">Past week</string>
+    <string name="past_month">Past month</string>
+    <string name="past_year">Past year</string>
+    <string name="day">Day</string>
+    <string name="days">Days</string>
+    <string name="month">Month</string>
+    <string name="months">Months</string>
+    <string name="year">Year</string>
+    <string name="years">Years</string>
+    <string name="muscles_distribution">Muscles distribution</string>
+    <string name="exercises_distribution">Exercises distribution</string>
+
+
+    <!-- Success screen-->
+    <string name="workout_saved">Workout saved</string>
+    <string name="routine_saved">Routine saved</string>
+    <string name="librefit_made_by_you">is made with ❤\n for you by people like you</string>
+    <string name="supporter_version">Supporter Version</string>
+    <string name="supporter_version_desc_1">Become a supporter by donating, contributing to source code, translating or adding an exercise to the dataset.</string>
+    <string name="supporter_version_desc_2">Every supporter can request the Supporter Version that includes:</string>
+    <string name="create_exercises">Create exercises</string>
+    <string name="companion_app_desc">Just install the companion app and click the button below.</string>
+    <string name="thank_supporter">Thank you - you contribution matters.</string>
+    <string name="verify_companion_app">Verify companion app</string>
+    <string name="status">Status</string>
+    <string name="to_verify">To verify</string>
+    <string name="verify_code">Verify code</string>
+    <string name="code_desc">Paste the code and click the button below.</string>
+    <string name="verify_companion_or_code">Verify the companion app or the code.</string>
+    <string name="exercise_saved">Exercise saved</string>
+
+    <string name="valid_companion_app_signature">Valid companion app</string>
+    <string name="invalid_companion_app_signature">Invalid companion app</string>
+    <string name="librefit_app_not_found">LibreFit not found</string>
+    <string name="librefit_signature_error">LibreFit signature error</string>
+    <string name="companion_app_not_found">Companion app not found</string>
+    <string name="companion_signature_error">Companion app signature error</string>
+    <string name="valid_code">Valid code</string>
+    <string name="invalid_code">Invalid code</string>
+    <string name="public_key_not_initialized_properly">Public key not initialized properly</string>
+    <string name="invalid_public_key">Invalid public key</string>
+    <string name="inappropriate_public_key_string">Inappropriate public key string</string>
+    <string name="algorithm_not_available">Algorithm not available</string>
+    <string name="invalid_signature_encoding">Invalid signature\'s encoding</string>
+    <string name="malformed_code">Malformed code</string>
+    <string name="missing_dot_separator">Missing dot separator</string>
+    <string name="invalid_public_key_encoding">Invalid public key\'s encoding</string>
+    <string name="unknown_error">Unknown error</string>
+
+
+    <!-- Support screen-->
+    <string name="lets_build">Let\'s build</string>
+    <string name="together">together</string>
+    <string name="motivation_1">LibreFit is a passion project, built by one person who believes software should be open, simple, beautiful, and above all, respectful of your privacy.</string>
+    <string name="motivation_2">I pour countless hours into designing, coding, and refining every detail to create the best possible experience. It\'s a commitment to you, the user, and to a better digital world.</string>
+    <string name="motivation_3">LibreFit is only possible with your support, whether by donating or by contributing to code or translations.</string>
+    <string name="motivation_4">All donators and contributors get the supporter version and a credit in the app and on GitHub.</string>
+    <string name="url_donate" translatable="false">https://librefit.org/donate</string>
+    <string name="url_contribute" translatable="false">https://github.com/LibreFitOrg/LibreFit/blob/main/CONTRIBUTING.md</string>
+    <string name="insert_code">Insert code</string>
+
+
+    <!-- Tutorial screen-->
+    <string name="step">Step</string>
+    <string name="tutorial">Tutorial</string>
+    <string name="tut_create_routine_headline">Routines are your reusable workout templates. Plan your exercises, sets, and reps once, then start a workout from your routine anytime to easily track your performance and progress over time.</string>
+    <string name="tut_create_routine_1">Tap the + button in the bottom right corner to begin creating a new routine.</string>
+    <string name="tut_create_routine_2">Give your routine a title and an optional note, then tap the + button in the bottom right to add exercises.</string>
+    <string name="tut_create_routine_3">Search for and select your desired exercises, then tap the \'Add\' button in the top right.</string>
+    <string name="tut_create_routine_4">Adjust the sets, reps, and order of your exercises. When you\'re ready, tap the \'Save\' button in the top right.</string>
+    <string name="tut_create_routine_5">Congratulations, you\'ve created your first routine! You can now use it to start a workout.</string>
+    <string name="complete_workout">Complete workout</string>
+    <string name="tut_complete_workout_headline">When you start a workout, you\'re logging a live session. LibreFit shows your past performance for each set, making it easy to challenge yourself and aim for progressive overload.</string>
+    <string name="tut_complete_workout_1">To start logging, begin a workout from one of your routines or choose an empty workout for a spontaneous session.</string>
+    <string name="tut_complete_workout_2">If you started from a routine, your planned exercises will be pre-loaded. You can still add more on the fly.</string>
+    <string name="tut_complete_workout_3">Log the weight and reps for every set. When you mark a set as complete, the rest timer at the bottom of the screen will automatically start.</string>
+    <string name="tut_complete_workout_4">Your total workout time is at the top—tap the pause button to take a break. When finished, tap the \'Done\' button in the top right.</string>
+    <string name="tut_complete_workout_5">On the summary screen, you can edit the title, add notes, or change the date. Tap \'Save\' in the top right to save the workout.</string>
+    <string name="tut_complete_workout_6">Congratulations, you\'ve completed your first workout! You can review all your past sessions in the Profile screen.</string>
+
+    <!-- Welcome screen-->
+    <string name="welcome_to">Welcome to</string>
+    <string name="make_it_yours">Make it yours</string>
+
+
+    <!--Info modal bottom sheet-->
+    <string name="rest_time_desc">The rest period is activated upon completion of a set, immediately starting the countdown. An alert is issued when the rest ends.</string>
+    <string name="type_of_set_desc">- **Load**: A specified number of repetitions performed against an external resistance. *Examples: bench press, dumbbell curls.*\n- **Bodyweight**: A specified number of repetitions performed using the body as a resistance. *Examples: pullups, pushups, sit ups.*\n- **Bodyweight with load**: A specified number of repetitions performed using the body and a load as resistance. *Examples: weighted pullups, weighted dips.*\n- **Duration**: It measures time execution of the reps. *Examples: planks, warm up, stretching.*</string>
+    <string name="statistics_desc">- **Time elapsed**: the total duration of the workout session.\n- **Date**: indicates the date on which the workout was completed.\n- **Volume**: the total amount of weight lifted during a workout, calculated by multiplying for each completed set the number of repetitions performed by the weight lifted. Higher volume is associated with greater muscle hypertrophy and strength gains over time.\n- **Exercises**: the total count of exercises included in this workout.\n- **Total sets**: the cumulative number of sets planned for each exercise in a workout. A set is a group of consecutive repetitions performed without resting.\n- **Completed sets**: the number of sets that were finished as planned by the workout.</string>
+    <string name="muscle_distribution_desc">- This chart shows the **average performance of each muscle over specific time periods**, based on the chosen parameter.\n- The legend identifies the time period represented by each column.\n- The **Historical** column includes all workouts completed before every time period shown.\n- The parameter can be changed by selecting a new one above the chart.</string>
+    <string name="exercises_distribution_desc">- This chart shows the **average performance of each exercise over specific time periods**, based on the chosen parameter.\n- The legend identifies the time period represented by each column.\n- The **Historical** column includes all workouts completed before every time period shown.\n- The parameter can be changed by selecting a new one above the chart.</string>
+    <string name="librefit_is_under_threat">LibreFit is under threat</string>
+    <string name="librefit_is_under_threat_desc">- Starting in September 2026, Google plans to lock down Android by **blocking you from installing any app** unless its developer has paid a fee, registered, and handed over personal ID to Google.\n- This policy destroys Android\'s open ecosystem and **takes away your basic right to choose what software you can run on the device you own**.\n- Please visit [keepandroidopen.org](https://keepandroidopen.org) to learn more about this threat to your digital freedom and how you can help stop it.</string>
+
+    <!-- Input modal bottom sheet -->
+    <string name="weight">Weight</string>
+
+
+
+    <!--Exercise card-->
+    <string name="rest_time">Rest time</string>
+    <string name="kg" translatable="false">kg</string>
+    <string name="lb" translatable="false">lb</string>
+    <string name="type_of_set">Type of set</string>
+    <string name="previous">Previous</string>
+
+
+    <!--Chart-->
+    <string name="not_enough_data">"Not enough data to display this chart"</string>
+    <string name="tap_a_workout">Tap a workout to select it</string>
+    <string name="open_the_workout">Open the workout of</string>
+
+
+    <!--Filter card-->
+    <string name="any">Any</string>
+    <string name="checkbox">Checkbox</string>
+    <string name="show_only_custom_exercises">Show only custom exercises</string>
+    <string name="custom_only">Custom only</string>
+
+
+    <!--Notification and channels-->
+    <string name="workout_info_channel_title">Real-time workout information</string>
+    <string name="workout_info_channel_desc">This channel is used to provide real-time updates on the ongoing workout.</string>
+
+
+    <!--Barbell calculator-->
+    <string name="barbell_calculator">Barbell Calculator</string>
+    <string name="target_weight">Target weight</string>
+    <string name="barbell_weight">Barbell weight</string>
+    <string name="plates_per_side">Plates per side</string>
+    <string name="no_plates_needed">No plates needed</string>
+    <string name="weight_le_bar">Weight is less than or equal to the bar</string>
+    <string name="include_small_plates">Include small plates</string>
+    <string name="closest_achievable">Closest achievable: %1$s</string>
+    <string name="plate_weight_description">%1$s plate</string>
+    <string name="chip_selected">Selected</string>
+    <string name="chip_not_selected">Not selected</string>
+    <string name="rest_timer_channel_title">Rest time alerts</string>
+    <string name="rest_timer_channel_desc">This channel is used to provide alerts when the rest time ends.</string>
+    <string name="rest_time_is_over">Rest time is over!</string>
+    <string name="rest">Rest</string>
+    <string name="add_ten_seconds">+10s</string>
+    <string name="reduce_ten_seconds">-10s</string>
+    <string name="time">Time</string>
+
+
+    <!--Exercise Enums-->
+    <string name="force_static">Static</string>
+    <string name="force_pull">Pull</string>
+    <string name="force_push">Push</string>
+
+    <string name="level_beginner">Beginner</string>
+    <string name="level_intermediate">Intermediate</string>
+    <string name="level_expert">Expert</string>
+
+    <string name="mechanic_isolation">Isolation</string>
+    <string name="mechanic_compound">Compound</string>
+
+    <string name="equipment_medicine_ball">Medicine ball</string>
+    <string name="equipment_body_only">Body only</string>
+    <string name="equipment_bands">Bands</string>
+    <string name="equipment_dumbbell">Dumbbell</string>
+    <string name="equipment_kettlebells">Kettlebells</string>
+    <string name="equipment_foam_roll">Foam roll</string>
+    <string name="equipment_cable">Cable</string>
+    <string name="equipment_machine">Machine</string>
+    <string name="equipment_barbell">Barbell</string>
+    <string name="equipment_exercise_ball">Exercise ball</string>
+    <string name="equipment_ez_curl_bar">EZ curl bar</string>
+    <string name="equipment_pull_up_bar">Pull-up bar</string>
+    <string name="equipment_rings">Rings</string>
+    <string name="equipment_other">Other</string>
+
+    <string name="muscle_abdominals">Abdominals</string>
+    <string name="muscle_abductors">Abductors</string>
+    <string name="muscle_adductors">Adductors</string>
+    <string name="muscle_biceps">Biceps</string>
+    <string name="muscle_calves">Calves</string>
+    <string name="muscle_chest">Chest</string>
+    <string name="muscle_forearms">Forearms</string>
+    <string name="muscle_glutes">Glutes</string>
+    <string name="muscle_hamstrings">Hamstrings</string>
+    <string name="muscle_lats">Lats</string>
+    <string name="muscle_lower_back">Lower back</string>
+    <string name="muscle_middle_back">Middle back</string>
+    <string name="muscle_neck">Neck</string>
+    <string name="muscle_quadriceps">Quadriceps</string>
+    <string name="muscle_shoulders">Shoulders</string>
+    <string name="muscle_traps">Traps</string>
+    <string name="muscle_triceps">Triceps</string>
+
+    <string name="category_powerlifting">Powerlifting</string>
+    <string name="category_strength">Strength</string>
+    <string name="category_stretching">Stretching</string>
+    <string name="category_cardio">Cardio</string>
+    <string name="category_olympic_weightlifting">Weightlifting</string>
+    <string name="category_strongman">Strongman</string>
+    <string name="category_plyometrics">Plyometrics</string>
+
+    <!--Dialog -->
+    <string name="cancel_dialog">Cancel</string>
+    <string name="quit_dialog">Quit</string>
+    <string name="ok_dialog">OK</string>
+    <string name="url_dialog">URL</string>
+    <string name="unlink_dialog">Unlink</string>
+    <string name="discard_changes_question">Discard changes?</string>
+    <string name="discard_dialog">Discard</string>
+    <string name="discard_changes_text">Are you sure you want to quit? Your changes won\'t be saved</string>
+
+    <!--Util-->
+    <string name="delete">Delete</string>
+    <string name="seconds">Seconds</string>
+    <string name="done">Done</string>
+    <string name="menu">Menu</string>
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="others">Others</string>
+    <string name="help">Help</string>
+    <string name="paste">Paste</string>
+    <string name="name">Name</string>
+    <string name="edit">Edit</string>
+    <string name="do_not_show_again">Do not show again</string>
+    <string name="undo">Undo</string>
+    <string name="clear">Clear</string>
+
+    <!-- Input modal bottom sheet -->
+    <string name="decrease_weight_by_10">Decrease weight by 10</string>
+    <string name="increase_weight_by_10">Increase weight by 10</string>
+    <string name="decrease_reps_by_5">Decrease reps by 5</string>
+    <string name="increase_reps_by_5">Increase reps by 5</string>
+    <string name="decrease_time_by_30_seconds">Decrease time by 30 seconds</string>
+    <string name="increase_time_by_30_seconds">Increase time by 30 seconds</string>
+
+    <!-- AbraFit -->
+    <string name="abrafit_next_session">Next session</string>
+    <string name="abrafit_start">Start</string>
+    <string name="abrafit_days_since">Last workout: %1$d day(s) ago</string>
+    <string name="abrafit_hint_first">First session: leave 2–3 reps in reserve and note your loads.</string>
+    <string name="abrafit_hint_on_track">On track. Beat last time: if you hit the top of the rep range on every set, add 2.5–5%.</string>
+    <string name="abrafit_hint_missed">You missed a session: just do this one. Optional: +1 set on 2–3 priority exercises.</string>
+    <string name="abrafit_hint_one_week">About a week off: same load or −5%, RIR 2–3 today.</string>
+    <string name="abrafit_hint_long_break">Long break: −10–15% load, 2 sets, RIR 3 this week. Back to normal in 2 weeks.</string>
+    <string name="abrafit_exercise_animation">Exercise animation</string>
+    <string name="abrafit_results">Workout results</string>
+    <string name="abrafit_sets">Sets done</string>
+    <string name="abrafit_reps">Total reps</string>
+    <string name="abrafit_volume_vs_last">Volume vs last time</string>
+    <string name="abrafit_records">Records</string>
+    <string name="abrafit_vs_last">vs last</string>
+    <string name="abrafit_first_time_routine">First time with this routine: next time you\'ll see the comparison.</string>
+    <string name="abrafit_new_records">New personal records</string>
+    <string name="abrafit_increase_load">Add load next time</string>
+    <string name="abrafit_increase_load_why">You hit the top of the rep range on every set: add 2.5–5% and start again at the bottom of the range.</string>
+    <string name="abrafit_below_range">Below the rep range</string>
+    <string name="abrafit_below_range_why">Keep the load and aim to reach the range next time. If it repeats, lower it 5–10%.</string>
+</resources>
