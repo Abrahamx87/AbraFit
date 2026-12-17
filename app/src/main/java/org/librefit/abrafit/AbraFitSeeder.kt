@@ -5,10 +5,7 @@
 
 package org.librefit.abrafit
 
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.librefit.db.entity.Exercise
 import org.librefit.db.entity.Set
@@ -16,7 +13,6 @@ import org.librefit.db.entity.Workout
 import org.librefit.db.relations.ExerciseWithSets
 import org.librefit.db.relations.WorkoutWithExercisesAndSets
 import org.librefit.db.repository.DatasetRepository
-import org.librefit.db.repository.UserPreferencesRepository
 import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.SetMode
 import org.librefit.enums.WorkoutState
@@ -85,69 +81,102 @@ object AbraFitSeeder {
         ),
     )
 
-    fun seedIfNeeded(
-        scope: CoroutineScope,
+    private const val BEGINNER_COMPOUND = "10–12 reps · RIR 2–3"
+    private const val BEGINNER_ISOLATION = "12–15 reps · RIR 2–3"
+
+    private fun beginnerA(lumbar: Boolean) = "Principiante A" to listOf(
+        if (lumbar) Item("Goblet_Squat", BEGINNER_COMPOUND, "", 120, "Espalda recta y pecho arriba.", sets = 3)
+        else Item("Leg_Press", BEGINNER_COMPOUND, "", 120, "Cadera siempre pegada al asiento.", sets = 3),
+        Item("Leverage_Chest_Press", BEGINNER_COMPOUND, "", 120, sets = 3),
+        Item("Wide-Grip_Lat_Pulldown", BEGINNER_COMPOUND, "", 120, sets = 3),
+        Item("Seated_Leg_Curl", BEGINNER_ISOLATION, "", 90, sets = 2),
+        Item("Leverage_Shoulder_Press", BEGINNER_COMPOUND, "", 90, sets = 2),
+        Item("Dead_Bug", "8–10 reps por lado", "", 60, mode = SetMode.BODYWEIGHT, sets = 2),
+    )
+
+    private fun beginnerB(lumbar: Boolean) = "Principiante B" to listOf(
+        Item("Goblet_Squat", BEGINNER_COMPOUND, "", 120, sets = 3),
+        Item("Seated_Cable_Rows", BEGINNER_COMPOUND, "", 120, sets = 3),
+        Item("Incline_Dumbbell_Press", BEGINNER_COMPOUND, "", 120, sets = 3),
+        Item("Leg_Extensions", BEGINNER_ISOLATION, "", 90, sets = 2),
+        Item("Dumbbell_Bicep_Curl", BEGINNER_ISOLATION, "", 60, sets = 2),
+        Item("Triceps_Pushdown_-_Rope_Attachment", BEGINNER_ISOLATION, "", 60, sets = 2),
+        if (lumbar) Item("Bird_Dog", "6–8 reps por lado · pausa 8–10 s", "", 60, mode = SetMode.BODYWEIGHT, sets = 2)
+        else Item("Plank", "20–40 segundos", "", 60, mode = SetMode.DURATION, sets = 2),
+    )
+
+    enum class Plan { BEGINNER, FULL_BODY_ABC }
+
+    /** The routines a plan creates, for the plan picker to show. */
+    fun preview(plan: Plan, lumbar: Boolean): List<Pair<String, Int>> =
+        routinesOf(plan, lumbar).map { (title, items) -> title to items.size }
+
+    private fun routinesOf(plan: Plan, lumbar: Boolean) = when (plan) {
+        Plan.BEGINNER -> listOf(beginnerA(lumbar), beginnerB(lumbar))
+        Plan.FULL_BODY_ABC -> listOf(dayA, dayB, dayC)
+    }
+
+    /** Creates the plan's routines first in the list; the person's own routines go after them. */
+    suspend fun seedPlan(
+        plan: Plan,
+        lumbar: Boolean,
         workoutRepository: WorkoutRepository,
         datasetRepository: DatasetRepository,
-        preferences: UserPreferencesRepository,
     ) {
-        scope.launch(Dispatchers.IO) {
-            runCatching {
-                if (preferences.isAbraFitSeeded()) return@launch
+        val dataset = withTimeoutOrNull(60.seconds) {
+            datasetRepository.dataset.first { it.isNotEmpty() }
+        } ?: return
+        val known = dataset.map { it.id }.toHashSet()
+        val routines = routinesOf(plan, lumbar)
 
-                // Wait until the exercise catalog is in the database (first launch).
-                val dataset = withTimeoutOrNull(60.seconds) {
-                    datasetRepository.dataset.first { it.isNotEmpty() }
-                } ?: return@launch
-                val known = dataset.map { it.id }.toHashSet()
+        val existing = workoutRepository.routines.first()
+        workoutRepository.updateWorkoutPositions(
+            existing.sortedBy { it.position }.mapIndexed { i, w -> w.copy(position = i + routines.size) }
+        )
 
-                val existing = workoutRepository.routines.first()
-                // Put the A-B-C routines first, keep the user's own routines after them.
-                workoutRepository.updateWorkoutPositions(
-                    existing.sortedBy { it.position }
-                        .mapIndexed { i, w -> w.copy(position = i + 3) }
+        val routineNote = when (plan) {
+            Plan.BEGINNER -> "Plan principiante: alterna A y B cada vez que vayas. Toca un ejercicio para ver cómo hacerlo."
+            Plan.FULL_BODY_ABC -> "Rotación A→B→C. Superseries: A1 → 60 s → A2 → 2 min → repite."
+        }
+
+        routines.forEachIndexed { index, (title, items) ->
+            workoutRepository.addWorkoutWithExercisesAndSets(
+                WorkoutWithExercisesAndSets(
+                    workout = Workout(
+                        id = 0,
+                        title = title,
+                        state = WorkoutState.ROUTINE,
+                        position = index,
+                        notes = routineNote
+                    ),
+                    exercisesWithSets = items
+                        .filter { it.id in known }
+                        .mapIndexed { position, item ->
+                            ExerciseWithSets(
+                                exercise = Exercise(
+                                    idExerciseDC = item.id,
+                                    notes = buildString {
+                                        if (item.label.isNotBlank()) {
+                                            append(item.label)
+                                            append(" · ")
+                                        }
+                                        append(item.sets)
+                                        append(" × ")
+                                        append(item.reps)
+                                        if (item.tip.isNotBlank()) {
+                                            append("\n")
+                                            append(item.tip)
+                                        }
+                                    },
+                                    setMode = item.mode,
+                                    restTime = item.rest,
+                                    position = position
+                                ),
+                                sets = List(item.sets) { Set() }
+                            )
+                        }
                 )
-
-                listOf(dayA, dayB, dayC).forEachIndexed { index, (title, items) ->
-                    workoutRepository.addWorkoutWithExercisesAndSets(
-                        WorkoutWithExercisesAndSets(
-                            workout = Workout(
-                                id = 0,
-                                title = title,
-                                state = WorkoutState.ROUTINE,
-                                position = index,
-                                notes = "Rotación A→B→C. Superseries: A1 → 60 s → A2 → 2 min → repite."
-                            ),
-                            exercisesWithSets = items
-                                .filter { it.id in known }
-                                .mapIndexed { position, item ->
-                                    ExerciseWithSets(
-                                        exercise = Exercise(
-                                            idExerciseDC = item.id,
-                                            notes = buildString {
-                                                append(item.label)
-                                                append(" · ")
-                                                append(item.sets)
-                                                append(" × ")
-                                                append(item.reps)
-                                                if (item.tip.isNotBlank()) {
-                                                    append("\n")
-                                                    append(item.tip)
-                                                }
-                                            },
-                                            setMode = item.mode,
-                                            restTime = item.rest,
-                                            position = position
-                                        ),
-                                        sets = List(item.sets) { Set() }
-                                    )
-                                }
-                        )
-                    )
-                }
-
-                preferences.setAbraFitSeeded()
-            }
+            )
         }
     }
 }

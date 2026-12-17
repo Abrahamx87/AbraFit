@@ -21,7 +21,7 @@ plugins {
 // AbraFit: one place for the version. versionCode = 100000 + base, where base is
 // ((major*100 + minor)*100 + patch)*100 + (99 for a release, or the pre-release number).
 // The in-app updater (org.librefit.update.Updater) reads the same scheme from release tags vX.Y.Z.
-val abraFitVersion = "0.4.1"
+val abraFitVersion = "0.5.0"
 val abraFitVersionCode: Int = run {
     val m = Regex("""(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z-]+?(\.(\d+))?)?""").matchEntire(abraFitVersion)!!
     val (major, minor, patch) = m.groupValues.subList(1, 4).map { it.toInt() }

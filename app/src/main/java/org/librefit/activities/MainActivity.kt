@@ -28,6 +28,8 @@ import org.librefit.ui.theme.LibreFitTheme
 
 class MainActivity : AppCompatActivity() {
     private val userPreferences: UserPreferencesRepository by inject()
+    private val abraFitWorkoutRepository: org.librefit.db.repository.WorkoutRepository by inject()
+    private val abraFitDatasetRepository: org.librefit.db.repository.DatasetRepository by inject()
     private val workoutServiceManager: WorkoutServiceManager by inject()
 
     /**
@@ -82,7 +84,12 @@ class MainActivity : AppCompatActivity() {
                     onPendingDeepLinkConsumed = { pendingDeepLink.value = null },
                 )
 
-                // AbraFit: in-app updates from GitHub releases
+                // AbraFit: first-run plan picker, then in-app updates from GitHub releases
+                org.librefit.abrafit.AbraFitOnboardingHost(
+                    preferences = userPreferences,
+                    workoutRepository = abraFitWorkoutRepository,
+                    datasetRepository = abraFitDatasetRepository,
+                )
                 org.librefit.update.UpdateHost()
             }
         }

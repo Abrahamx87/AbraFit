@@ -90,6 +90,16 @@ class HomeScreenViewModel(
 
     val showKeepAndroidOpen = userPreferences.showKeepAndroidOpen
 
+    /** AbraFit: the quick guide shows for beginners until they close it. */
+    val showBeginnerGuide: StateFlow<Boolean> =
+        combine(userPreferences.abraFitLevel, userPreferences.abraFitGuideDismissed) { level, dismissed ->
+            level == "nuevo" && !dismissed
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun dismissBeginnerGuide() {
+        viewModelScope.launch { userPreferences.dismissAbraFitGuide() }
+    }
+
     fun saveKeepOpenAndroidCheckbox(showAgain : Boolean) {
         viewModelScope.launch {
             userPreferences.saveShowKeepAndroidOpen(!showAgain)

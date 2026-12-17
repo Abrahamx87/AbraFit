@@ -9,7 +9,7 @@
 package org.librefit.enums.pages
 
 enum class InfoExercisePages {
+    INSTRUCTIONS, // AbraFit: "how to do it" first
     DETAILS,
-    INSTRUCTIONS,
     HISTORY
 }

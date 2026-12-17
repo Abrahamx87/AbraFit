@@ -47,6 +47,10 @@ private val IS_SUPPORTER_KEY = booleanPreferencesKey("is_supporter")
 private val PAST_VERSION_CODE_KEY = longPreferencesKey("pastVersionCode")
 private val IS_WORKOUT_HEADER_STICKY_KEY = booleanPreferencesKey("is_workout_header_sticky")
 private val ABRAFIT_SEEDED_KEY = booleanPreferencesKey("abrafit_routines_seeded_v1")
+private val ABRAFIT_ONBOARDED_KEY = booleanPreferencesKey("abrafit_onboarded")
+private val ABRAFIT_LEVEL_KEY = stringPreferencesKey("abrafit_level")
+private val ABRAFIT_DAYS_KEY = intPreferencesKey("abrafit_days")
+private val ABRAFIT_GUIDE_DISMISSED_KEY = booleanPreferencesKey("abrafit_guide_dismissed")
 private val SHOW_KEEP_ANDROID_OPEN_KEY = booleanPreferencesKey("showKeepAndroidOpenKey")
 private val USE_SCROLL_WHEEL_FOR_INPUT_KEY = booleanPreferencesKey("use_number_picker")
 private val DISMISS_SCROLL_WHELL_INPUT_AUTOMATICALLY =
@@ -365,5 +369,38 @@ class UserPreferencesRepository(
 
     suspend fun setAbraFitSeeded() {
         dataStore.edit { preferences -> preferences[ABRAFIT_SEEDED_KEY] = true }
+    }
+
+    /**
+     * AbraFit: true when the plan picker must be shown: the LibreFit welcome screen was closed and
+     * no plan was chosen yet (people who already had the A-B-C routines preloaded skip it).
+     */
+    val abraFitOnboardingNeeded: Flow<Boolean> = dataStore.data.map { p ->
+        p[SHOW_WELCOME_SCREEN_KEY] == false && p[ABRAFIT_ONBOARDED_KEY] != true && p[ABRAFIT_SEEDED_KEY] != true
+    }
+
+    /** "nuevo", "intermedio" or "avanzado"; null for who skipped the picker. */
+    val abraFitLevel: StateFlow<String?> = dataStore.data
+        .map { it[ABRAFIT_LEVEL_KEY] }
+        .stateIn(applicationScope, SharingStarted.Eagerly, null)
+
+    val abraFitDays: StateFlow<Int?> = dataStore.data
+        .map { it[ABRAFIT_DAYS_KEY] }
+        .stateIn(applicationScope, SharingStarted.Eagerly, null)
+
+    val abraFitGuideDismissed: StateFlow<Boolean> = dataStore.data
+        .map { it[ABRAFIT_GUIDE_DISMISSED_KEY] == true }
+        .stateIn(applicationScope, SharingStarted.Eagerly, true)
+
+    suspend fun saveAbraFitOnboarding(level: String?, days: Int?) {
+        dataStore.edit { p ->
+            p[ABRAFIT_ONBOARDED_KEY] = true
+            if (level != null) p[ABRAFIT_LEVEL_KEY] = level
+            if (days != null) p[ABRAFIT_DAYS_KEY] = days
+        }
+    }
+
+    suspend fun dismissAbraFitGuide() {
+        dataStore.edit { it[ABRAFIT_GUIDE_DISMISSED_KEY] = true }
     }
 }

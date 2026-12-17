@@ -148,11 +148,15 @@ fun SharedTransitionScope.HomeScreen(
 
     val nextRoutine by viewModel.nextRoutine.collectAsStateWithLifecycle()
 
+    val showBeginnerGuide by viewModel.showBeginnerGuide.collectAsStateWithLifecycle()
+
     val daysSinceLastWorkout by viewModel.daysSinceLastWorkout.collectAsStateWithLifecycle()
 
     HomeScreenContent(
         nextRoutine = nextRoutine,
         daysSinceLastWorkout = daysSinceLastWorkout,
+        showBeginnerGuide = showBeginnerGuide,
+        dismissBeginnerGuide = viewModel::dismissBeginnerGuide,
         onNavigateToInfoWorkout = onNavigateToInfoWorkout,
         onNavigateToTutorialScreen = onNavigateToTutorialScreen,
         runningWorkout = runningWorkout,
@@ -188,7 +192,9 @@ private fun SharedTransitionScope.HomeScreenContent(
     moveRoutine: (Int, Int) -> Unit,
     navigateToRoutine: (Long) -> Unit,
     nextRoutine: UiWorkout? = null,
-    daysSinceLastWorkout: Long? = null
+    daysSinceLastWorkout: Long? = null,
+    showBeginnerGuide: Boolean = false,
+    dismissBeginnerGuide: () -> Unit = {}
 ) {
     val showConfirmDeleteRunningWorkoutDialog = rememberSaveable { mutableStateOf(false) }
 
@@ -329,6 +335,12 @@ private fun SharedTransitionScope.HomeScreenContent(
             }
         }
 
+
+        if (showBeginnerGuide) {
+            item(key = "abrafit_beginner_guide") {
+                org.librefit.abrafit.BeginnerGuideCard(onDismiss = dismissBeginnerGuide)
+            }
+        }
 
         if (nextRoutine != null && runningWorkout == null) {
             item(key = "abrafit_next_session") {

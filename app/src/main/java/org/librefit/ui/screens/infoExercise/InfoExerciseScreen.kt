@@ -25,6 +25,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -512,23 +513,73 @@ private fun InstructionsPage(
     maxHeight: Dp,
     instructions: List<String>,
 ) {
+    // AbraFit: steps as numbered cards, common mistakes in red, the tip highlighted
+    val mistake = org.librefit.abrafit.SpanishGuides.MISTAKE
+    val tip = org.librefit.abrafit.SpanishGuides.TIP
+    val steps = instructions.filter { !it.startsWith(mistake) && !it.startsWith(tip) }
+    val mistakes = instructions.filter { it.startsWith(mistake) }.map { it.removePrefix(mistake) }
+    val tips = instructions.filter { it.startsWith(tip) }.map { it.removePrefix(tip) }
+
     LazyColumn(
         modifier = Modifier.height(maxHeight),
-        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        item {
-            Text(
-                text = buildString {
-                    instructions.forEachIndexed { index, instruction ->
-                        // For all items except the first, add the separator BEFORE the item.
-                        if (index > 0) {
-                            append("\n\n")
-                        }
-                        append("${index + 1}. $instruction")
+        itemsIndexed(steps) { index, step ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.large)
+                    .padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .background(MaterialTheme.colorScheme.primary, androidx.compose.foundation.shape.CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "${index + 1}",
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        fontWeight = FontWeight.Black
+                    )
+                }
+                Text(text = step, modifier = Modifier.padding(start = 14.dp))
+            }
+        }
+        if (mistakes.isNotEmpty()) {
+            item {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.large)
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        "⚠️  Errores comunes",
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onErrorContainer
+                    )
+                    mistakes.forEach {
+                        Text("• $it", color = MaterialTheme.colorScheme.onErrorContainer)
                     }
                 }
-            )
+            }
+        }
+        items(tips) { t ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.large)
+                    .padding(14.dp)
+            ) {
+                Text(
+                    "💡  $t",
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
         }
     }
 }

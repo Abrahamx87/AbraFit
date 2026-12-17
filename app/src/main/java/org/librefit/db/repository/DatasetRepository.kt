@@ -67,6 +67,8 @@ class DatasetRepository(
 
                 // All entries of all enums must be annotated with @SerialName with its corresponding value in json file
                 val exercises = json.decodeFromString<List<ExerciseDC>>(jsonFile)
+                    // AbraFit: Spanish names and beginner guides
+                    .map { org.librefit.abrafit.SpanishGuides.apply(it) }
 
                 // Set the dataset into the database using the DAO
                 datasetDao.setDataset(exercises)
