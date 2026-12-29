@@ -366,6 +366,8 @@
     <string name="muscle_quadriceps">Cuádriceps</string>
     <string name="category_strongman">Strongman</string>
     <string name="show_images">Mostrar imágenes</string>
+    <string name="hide_images_desc">Los ejercicios se ven sin imágenes</string>
+    <string name="show_images_desc">Los ejercicios se ven con imágenes</string>
     <string name="metric">Métrico</string>
     <string name="language_polish">Polaco</string>
     <string name="language_russian">Ruso</string>

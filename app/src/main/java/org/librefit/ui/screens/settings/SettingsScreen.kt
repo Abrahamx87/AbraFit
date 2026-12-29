@@ -234,6 +234,22 @@ private fun SettingsScreenContent(
 
             item {
                 SettingItem(
+                    isChecked = showExercisesImages == true,
+                    onClick = {
+                        if (showExercisesImages != null) {
+                            onShowExercisesImagesChange(!showExercisesImages)
+                        } else {
+                            showConfirmDialogShowExerciseImages()
+                        }
+                    },
+                    icon = painterResource(R.drawable.ic_image),
+                    settingName = stringResource(R.string.show_images),
+                    settingDesc = stringResource(if (showExercisesImages == true) R.string.show_images_desc else R.string.hide_images_desc)
+                )
+            }
+
+            item {
+                SettingItem(
                     onClick = { updatePreferences(ThemeMode.entries) },
                     icon = painterResource(R.drawable.ic_dark_mode),
                     settingName = stringResource(id = R.string.theme),
@@ -321,22 +337,6 @@ private fun SettingsScreenContent(
                     icon = painterResource(R.drawable.ic_sticker),
                     settingDesc = stringResource(if (isWorkoutHeaderSticky) R.string.stick_status_bar_desc else R.string.not_stick_status_bar_desc),
                     settingName = stringResource(R.string.stick_status_bar)
-                )
-            }
-
-            item {
-                SettingItem(
-                    isChecked = showExercisesImages == true,
-                    onClick = {
-                        if (showExercisesImages != null) {
-                            onShowExercisesImagesChange(!showExercisesImages)
-                        } else {
-                            showConfirmDialogShowExerciseImages()
-                        }
-                    },
-                    icon = painterResource(R.drawable.ic_image),
-                    settingName = stringResource(R.string.show_images),
-                    settingDesc = stringResource(if (showExercisesImages == true) R.string.show_images_desc else R.string.hide_images_desc)
                 )
             }
 

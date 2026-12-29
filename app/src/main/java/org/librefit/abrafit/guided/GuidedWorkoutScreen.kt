@@ -51,11 +51,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -111,7 +113,11 @@ class GuidedActions(
     val finish: () -> Unit = {},
     val pause: () -> Unit = {},
     val leave: () -> Unit = {},
+    val setImages: (Boolean) -> Unit = {},
 )
+
+/** Whether exercise pictures are drawn. The switch is in Settings and in the options of an exercise. */
+private val LocalShowImages = staticCompositionLocalOf { false }
 
 private enum class Sheet { HOW, WHY, OPTIONS }
 
@@ -125,7 +131,8 @@ fun GuidedWorkoutContent(
     exercises: List<UiExerciseWithSets>,
     restTime: Int,
     actions: GuidedActions,
-) {
+    showImages: Boolean = false,
+) = CompositionLocalProvider(LocalShowImages provides showImages) {
     val current = exercises.firstOrNull { it.exercise.id == state.current?.exerciseId }
     var sheet by remember { mutableStateOf<Sheet?>(null) }
     var askPause by remember { mutableStateOf(false) }
@@ -251,7 +258,7 @@ private fun Supporting(text: String, modifier: Modifier = Modifier, align: TextA
     Text(text, modifier, fontSize = 16.sp, lineHeight = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = align)
 
 @Composable
-private fun ExercisePicture(images: List<String>, name: String, modifier: Modifier) = AnimatedExerciseImage(
+private fun ExercisePicture(images: List<String>, name: String, modifier: Modifier) = if (!LocalShowImages.current) Unit else AnimatedExerciseImage(
     images = images,
     contentDescription = name,
     contentScale = ContentScale.Crop,
@@ -383,18 +390,22 @@ private fun ColumnScope.WorkingSet(
     state: GuidedState, current: UiExerciseWithSets, exercises: List<UiExerciseWithSets>, actions: GuidedActions, open: (Sheet) -> Unit
 ) {
     val ref = state.current ?: return
-    ExercisePicture(current.exerciseDC.images, current.exerciseDC.name, Modifier.weight(1f).fillMaxWidth())
+    val picture = LocalShowImages.current
+    if (picture) ExercisePicture(current.exerciseDC.images, current.exerciseDC.name, Modifier.weight(1f).fillMaxWidth())
+    else Spacer(Modifier.weight(1f))
 
     Supporting("Serie ${ref.setNumber} de ${ref.setCount}", Modifier.padding(top = 16.dp))
-    Heading(current.exerciseDC.name)
+    if (picture) Heading(current.exerciseDC.name)
+    else Text(current.exerciseDC.name, fontSize = 40.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold)
     Text(goal(current), Modifier.padding(top = 6.dp), fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
 
     if (current.exercise.setMode == SetMode.LOAD || current.exercise.setMode == SetMode.BODYWEIGHT_WITH_LOAD) {
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(if (picture) 14.dp else 32.dp))
         WeightPicker(state, loadNote(current), actions.setWeight)
         state.target?.let { Supporting(it.message, Modifier.padding(top = 10.dp)) }
     } else tipOf(current)?.let { Supporting(it, Modifier.padding(top = 10.dp)) }
 
+    if (!picture) Spacer(Modifier.weight(1f))
     Spacer(Modifier.height(16.dp))
     MainButton("Terminé la serie", actions.finishSet)
     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
@@ -578,7 +589,7 @@ private fun WhatNow(state: GuidedState, next: UiExerciseWithSets, exercises: Lis
         verticalAlignment = Alignment.CenterVertically
     ) {
         ExercisePicture(next.exerciseDC.images, next.exerciseDC.name, Modifier.size(92.dp))
-        Column(Modifier.padding(start = 16.dp).weight(1f)) {
+        Column(Modifier.padding(start = if (LocalShowImages.current) 16.dp else 8.dp).weight(1f)) {
             Supporting(if (same) "Quédate aquí. Sigue la serie ${state.current?.setNumber}" else "Ve a")
             Text(next.exerciseDC.name, fontSize = 21.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold)
             if (state.kg > 0) Text("Pon ${state.coach.text(state.kg)}" + (loadNote(next)?.let { ", $it" } ?: ""), fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
@@ -697,6 +708,8 @@ fun ColumnScope.Options(
     Option("Máquina ocupada, luego vuelvo", "Lo dejo para el final y seguimos con lo demás.", actions.postpone)
     alternatives.forEach { Option("Cambiar por ${it.exerciseDC.name.replaceFirstChar(Char::lowercase)}", "Trabaja el mismo músculo.") { actions.replace(it) } }
     if (superset) Option("Separar la superserie", "Primero un ejercicio y luego el otro, con descanso completo.", actions.unpair)
+    val images = LocalShowImages.current
+    Option(if (images) "Ocultar imágenes" else "Mostrar imágenes", "En toda la app. También está en Ajustes.") { actions.setImages(!images) }
     Option("Saltar este ejercicio", "Hoy no lo haces.", actions.skip)
     Option("Ver toda la rutina", "Lista completa para editar series y notas.", actions.showList)
     Option("Terminar aquí", "Guardas lo que llevas.", actions.finish)

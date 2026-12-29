@@ -64,9 +64,9 @@ class ScreensTest {
         rule.onRoot().captureRoboImage("build/shots/$name.png")
     }
 
-    private fun guided(name: String, list: List<UiExerciseWithSets>, state: GuidedState, rest: Int = 0) = shot(name) {
+    private fun guided(name: String, list: List<UiExerciseWithSets>, state: GuidedState, rest: Int = 0, images: Boolean = false) = shot(name) {
         val order = GuidedPlanner.sequence(list); val done = list.sumOf { e -> e.sets.count { it.completed } }
-        GuidedWorkoutContent("Día A · Full Body", state.copy(coach = coach, current = state.current ?: GuidedPlanner.next(list), lastSet = order.getOrNull(done - 1)), list, rest, GuidedActions())
+        GuidedWorkoutContent("Día A · Full Body", state.copy(coach = coach, current = state.current ?: GuidedPlanner.next(list), lastSet = order.getOrNull(done - 1)), list, rest, GuidedActions(), images)
     }
 
     private val a = day(0)
@@ -130,4 +130,6 @@ class ScreensTest {
     @Test fun s24() = guided("24_hip", done(day(1), 4), GuidedState(Phase.SET, target = coach.firstSet(6..8, 1..2, emptyList(), null)))
     @Test fun s25() = guided("25_posterior", done(day(1), 11), GuidedState(Phase.SET, target = coach.firstSet(8..12, 0..1, emptyList(), null)))
     @Test fun s23() = sheet("23_cambios") { PlanChanges() }
+    @Test fun s26() = guided("26_serie_con_imagen", done(a, 2), GuidedState(Phase.SET, target = up, kg = 42.5), images = true)
+    @Test fun s27() = guided("27_bird_dog", a, GuidedState(Phase.WARM_UP, warmUpStep = 1))
 }

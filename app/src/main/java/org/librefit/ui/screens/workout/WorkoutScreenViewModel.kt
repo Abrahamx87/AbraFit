@@ -585,6 +585,10 @@ class WorkoutScreenViewModel(
 
     val displayExercisesImages = userPreferences.showExercisesImages
 
+    fun saveShowImages(show: Boolean) {
+        viewModelScope.launch { userPreferences.saveShowExercisesImages(show) }
+    }
+
     val defaultBarWeight = userPreferences.defaultBarWeight
 
     fun saveDefaultBarWeight(value: Double) {

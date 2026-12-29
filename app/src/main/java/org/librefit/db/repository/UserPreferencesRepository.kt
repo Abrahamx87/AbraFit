@@ -56,7 +56,7 @@ private val SHOW_KEEP_ANDROID_OPEN_KEY = booleanPreferencesKey("showKeepAndroidO
 private val USE_SCROLL_WHEEL_FOR_INPUT_KEY = booleanPreferencesKey("use_number_picker")
 private val DISMISS_SCROLL_WHELL_INPUT_AUTOMATICALLY =
     booleanPreferencesKey("dismiss_input_modal_bottom_sheet_automatically_key")
-private val SHOW_EXERCISES_IMAGES_KEY = booleanPreferencesKey("show_exercises_images_key")
+private val SHOW_EXERCISES_IMAGES_KEY = booleanPreferencesKey("abrafit_show_images")
 private val UNIT_SYSTEM_KEY = stringPreferencesKey("unit_system")
 private val DEFAULT_BAR_WEIGHT_KEY = doublePreferencesKey("default_bar_weight")
 private val ROUTINE_UPDATE_MODE_KEY = stringPreferencesKey("routine_update_mode")
@@ -177,12 +177,13 @@ class UserPreferencesRepository(
             initialValue = true
         )
 
+    /** AbraFit: one switch for the whole app, off until the person turns it on. */
     val showExercisesImages: StateFlow<Boolean?> = dataStore.data
-        .map { preferences -> preferences[SHOW_EXERCISES_IMAGES_KEY] }
+        .map { preferences -> preferences[SHOW_EXERCISES_IMAGES_KEY] == true }
         .stateIn(
             scope = applicationScope,
             started = SharingStarted.Eagerly,
-            initialValue = null
+            initialValue = false
         )
 
     val dismissScrollWheelInputAutomatically: StateFlow<Boolean> = dataStore.data

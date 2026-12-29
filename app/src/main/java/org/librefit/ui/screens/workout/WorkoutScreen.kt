@@ -225,6 +225,7 @@ fun SharedTransitionScope.WorkoutScreen(
                         onNavigateBack()
                     }
                 },
+                setImages = viewModel::saveShowImages,
                 leave = {
                     viewModel.stopWorkoutService()
                     viewModel.discardWorkout(onNavigateBack)
@@ -236,7 +237,8 @@ fun SharedTransitionScope.WorkoutScreen(
             state = guidedState,
             exercises = exercisesWithSets,
             restTime = restTime,
-            actions = actions
+            actions = actions,
+            showImages = showExercisesImages == true
         )
         LifecycleResumeEffect(Unit) {
             viewModel.updateFocus(isFocused = true)
