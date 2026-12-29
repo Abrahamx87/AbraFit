@@ -185,17 +185,81 @@ fun SharedTransitionScope.WorkoutScreen(
     }
 
 
-    BackHandler {
-        viewModel.stopWorkoutService()
-        onNavigateBack()
+    // AbraFit: routines open guided, one thing at a time; the full list is an option
+    val guidedState by viewModel.guided.state.collectAsStateWithLifecycle()
+    val workout by viewModel.workout.collectAsStateWithLifecycle()
+    var showList by rememberSaveable { mutableStateOf(!viewModel.startsGuided) }
+
+    LaunchedEffect(Unit) {
+        // A routine without exercises has nothing to guide
+        kotlinx.coroutines.delay(800)
+        if (viewModel.exercises.value.isEmpty()) showList = true
     }
+
+    if (!showList) {
+        val guided = viewModel.guided
+        val actions = remember(viewModel) {
+            org.librefit.abrafit.guided.GuidedActions(
+                setLength = guided::setLength,
+                start = guided::start,
+                nextWarmUpStep = guided::nextWarmUpStep,
+                skipWarmUp = guided::skipWarmUp,
+                setWeight = guided::setWeight,
+                finishSet = guided::finishSet,
+                answerAmount = guided::answerAmount,
+                answerReserve = guided::answerReserve,
+                finishApproach = guided::finishApproach,
+                startNow = guided::startNow,
+                moreRest = { viewModel.modifyRestTime(true) },
+                undo = guided::undo,
+                postpone = guided::postpone,
+                unpair = guided::unpair,
+                skip = guided::skip,
+                replace = guided::replace,
+                alternatives = viewModel::alternativesTo,
+                showList = { showList = true },
+                finish = { viewModel.finishGuided(onNavigateToBeforeSavingScreen) },
+                pause = {
+                    viewModel.finishGuided {
+                        viewModel.stopWorkoutService()
+                        onNavigateBack()
+                    }
+                },
+                leave = {
+                    viewModel.stopWorkoutService()
+                    viewModel.discardWorkout(onNavigateBack)
+                }
+            )
+        }
+        org.librefit.abrafit.guided.GuidedWorkoutContent(
+            title = workout.title,
+            state = guidedState,
+            exercises = exercisesWithSets,
+            restTime = restTime,
+            actions = actions
+        )
+        LifecycleResumeEffect(Unit) {
+            viewModel.updateFocus(isFocused = true)
+            onPauseOrDispose { viewModel.updateFocus(isFocused = false) }
+        }
+        return
+    }
+
+    val leaveList = {
+        if (viewModel.startsGuided && exercisesWithSets.isNotEmpty()) {
+            viewModel.guided.refresh()
+            showList = false
+        } else {
+            viewModel.stopWorkoutService()
+            onNavigateBack()
+        }
+    }
+
+    BackHandler { leaveList() }
 
     LibreFitScaffold(
         title = AnnotatedString(stringResource(R.string.workout)),
-        navigateBack = {
-            viewModel.stopWorkoutService()
-            onNavigateBack()
-        },
+        navigateBack = leaveList,
         actions = persistentListOf({
             onNavigateToBeforeSavingScreen(runningWorkoutId)
         }),

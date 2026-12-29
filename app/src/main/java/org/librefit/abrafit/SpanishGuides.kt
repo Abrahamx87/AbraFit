@@ -426,6 +426,52 @@ object SpanishGuides {
             ),
             "Si cuesta mucho, apoya las rodillas en vez de los pies."
         ),
+        // ---------- Alternativas cuando la máquina está ocupada ----------
+        "Leverage_Incline_Chest_Press" to g("Press inclinado en máquina",
+            listOf("Ajusta el asiento para que las manijas queden en la parte alta del pecho.", "Junta los omóplatos contra el respaldo.", "Empuja hasta casi estirar los brazos.", "Regresa despacio."),
+            listOf("Despegar la espalda para empujar.", "Encoger los hombros."), "Mismo músculo que con mancuernas, sin tener que estabilizar."),
+        "Dumbbell_Bench_Press" to g("Press de banca con mancuernas",
+            listOf("Acuéstate con las mancuernas a los lados del pecho.", "Omóplatos juntos y pies firmes.", "Empuja hacia arriba hasta casi juntarlas.", "Baja despacio con los codos a 45°."),
+            listOf("Abrir los codos a 90°.", "Levantar la cadera."), "Empieza con menos de la mitad de tu barra en cada mano."),
+        "Lying_Leg_Curls" to g("Curl femoral acostado",
+            listOf("Acuéstate boca abajo con las rodillas justo fuera del banco.", "El rodillo va arriba del talón.", "Dobla las rodillas llevando los talones al glúteo.", "Baja en 2 o 3 segundos."),
+            listOf("Levantar la cadera.", "Soltar el peso al bajar."), "Aprieta el abdomen para no arquear la espalda baja."),
+        "Seated_Calf_Raise" to g("Pantorrilla sentado",
+            listOf("Punta de los pies en la plataforma y almohadilla sobre los muslos.", "Baja los talones y aguanta 1 segundo.", "Sube lo más alto que puedas.", "Baja despacio."),
+            listOf("Rebotar abajo.", "Hacer medio recorrido."), "Trabaja más el sóleo; úsalo solo si la de pie está ocupada."),
+        "Smith_Machine_Calf_Raise" to g("Pantorrilla en Smith",
+            listOf("Pon un escalón bajo la barra y la punta de los pies en el borde.", "Baja los talones y aguanta 1 segundo.", "Sube de puntitas.", "Baja despacio."),
+            listOf("Doblar las rodillas.", "Rebotar abajo."), "Si la barra te molesta en la espalda, elige otra opción."),
+        "Close-Grip_Front_Lat_Pulldown" to g("Jalón con agarre cerrado",
+            listOf("Fija los muslos bajo el rodillo.", "Agarre cerrado y brazos estirados arriba.", "Lleva los codos hacia abajo y al frente del pecho.", "Sube despacio hasta estirar."),
+            listOf("Echarte hacia atrás.", "Jalar con impulso."), "Piensa en bajar los codos, no las manos."),
+        "Leverage_Iso_Row" to g("Remo en máquina con apoyo",
+            listOf("Pega el pecho al respaldo.", "Brazos estirados al frente.", "Jala los codos hacia atrás juntando los omóplatos.", "Regresa despacio."),
+            listOf("Despegar el pecho.", "Encoger los hombros."), "Con el pecho apoyado, la espalda baja descansa."),
+        "Cable_Seated_Lateral_Raise" to g("Elevación lateral en polea",
+            listOf("Polea abajo y siéntate de lado.", "Codo un poco doblado.", "Sube el brazo hasta la altura del hombro.", "Baja despacio."),
+            listOf("Usar impulso.", "Encoger el hombro."), "La polea mantiene la tensión también abajo."),
+        "Seated_Side_Lateral_Raise" to g("Elevación lateral sentado",
+            listOf("Siéntate con la espalda recta y una mancuerna en cada mano.", "Sube hasta la altura del hombro.", "Aguanta un instante.", "Baja despacio."),
+            listOf("Balancear el torso.", "Subir más arriba del hombro."), "Sentado es más difícil hacer trampa: usa menos peso."),
+        "Reverse_Machine_Flyes" to g("Aperturas inversas en máquina",
+            listOf("Siéntate viendo al respaldo con el pecho apoyado.", "Manijas a la altura de los hombros.", "Abre los brazos hacia atrás.", "Regresa despacio."),
+            listOf("Doblar mucho los codos.", "Usar demasiado peso."), "Suele ser la misma máquina del peck deck, al revés."),
+        "Cable_Crossover" to g("Cruce de poleas",
+            listOf("Poleas arriba y un paso al frente.", "Codos un poco doblados.", "Junta las manos frente al pecho.", "Abre despacio."),
+            listOf("Convertirlo en press.", "Inclinarte demasiado."), "El movimiento sale del hombro; el codo no cambia de ángulo."),
+        "Standing_Biceps_Cable_Curl" to g("Curl de bíceps en polea",
+            listOf("Polea abajo con barra recta.", "Codos pegados al cuerpo.", "Sube la barra hasta apretar el bíceps.", "Baja en 2 o 3 segundos."),
+            listOf("Balancear el cuerpo.", "Mover los codos al frente."), "Da un paso atrás para que el cable jale todo el recorrido."),
+        "Cable_Hammer_Curls_-_Rope_Attachment" to g("Curl martillo en polea",
+            listOf("Polea abajo con cuerda.", "Palmas viéndose entre sí.", "Sube sin mover los codos.", "Baja despacio."),
+            listOf("Balancear el torso.", "Separar los codos."), "Mantén las muñecas firmes."),
+        "Barbell_Glute_Bridge" to g("Puente de glúteo con barra",
+            listOf("Acuéstate en el piso con la barra acolchada sobre la cadera.", "Pies cerca del glúteo.", "Sube la cadera apretando el glúteo.", "Aguanta 1 segundo y baja."),
+            listOf("Arquear la espalda baja.", "Empujar con las puntas."), "Es el hip thrust con menos recorrido, sin necesitar banco."),
+        "Single-Leg_Leg_Extension" to g("Extensión de cuádriceps a una pierna",
+            listOf("Misma máquina, una pierna a la vez.", "Estira hasta arriba y aprieta 1 segundo.", "Baja despacio.", "Cambia de pierna."),
+            listOf("Usar impulso.", "Levantar la cadera."), "Usa menos de la mitad del peso que con las dos."),
     )
 
     /** Spanish name and beginner guide for the exercises that have one; others are left as they are. */
@@ -440,4 +486,29 @@ object SpanishGuides {
     }
 
     val ids: Set<String> get() = guides.keys
+
+    /** Same muscle, other equipment, no load on the lower back. For when the machine is taken. */
+    val alternatives: Map<String, List<String>> = mapOf(
+        "Hack_Squat" to listOf("Goblet_Squat", "Leg_Extensions"),
+        "Incline_Dumbbell_Press" to listOf("Leverage_Incline_Chest_Press", "Leverage_Chest_Press"),
+        "Barbell_Bench_Press_-_Medium_Grip" to listOf("Dumbbell_Bench_Press", "Leverage_Chest_Press"),
+        "Leverage_Chest_Press" to listOf("Dumbbell_Bench_Press", "Leverage_Incline_Chest_Press"),
+        "Lying_T-Bar_Row" to listOf("Leverage_Iso_Row", "Seated_Cable_Rows", "One-Arm_Dumbbell_Row"),
+        "Seated_Cable_Rows" to listOf("Leverage_Iso_Row", "One-Arm_Dumbbell_Row"),
+        "One-Arm_Dumbbell_Row" to listOf("Leverage_Iso_Row", "Seated_Cable_Rows"),
+        "Wide-Grip_Lat_Pulldown" to listOf("Close-Grip_Front_Lat_Pulldown"),
+        "Barbell_Hip_Thrust" to listOf("Barbell_Glute_Bridge"),
+        "Leg_Extensions" to listOf("Single-Leg_Leg_Extension", "Goblet_Squat"),
+        "Seated_Leg_Curl" to listOf("Lying_Leg_Curls"),
+        "Side_Lateral_Raise" to listOf("Seated_Side_Lateral_Raise", "Cable_Seated_Lateral_Raise"),
+        "Butterfly" to listOf("Cable_Crossover"),
+        "Cable_Rear_Delt_Fly" to listOf("Reverse_Machine_Flyes"),
+        "Incline_Dumbbell_Curl" to listOf("Standing_Biceps_Cable_Curl", "Dumbbell_Bicep_Curl"),
+        "Hammer_Curls" to listOf("Cable_Hammer_Curls_-_Rope_Attachment", "Dumbbell_Bicep_Curl"),
+        "Cable_Rope_Overhead_Triceps_Extension" to listOf("Triceps_Pushdown_-_Rope_Attachment"),
+        "Standing_Calf_Raises" to listOf("Smith_Machine_Calf_Raise", "Seated_Calf_Raise"),
+        "Pallof_Press" to listOf("Dead_Bug", "Plank"),
+    )
+
+    fun name(id: String): String? = guides[id]?.name
 }

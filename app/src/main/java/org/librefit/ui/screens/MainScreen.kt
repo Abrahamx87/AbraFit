@@ -79,22 +79,14 @@ fun SharedTransitionScope.MainScreen(
             GetAppNameInAnnotatedBuilder(MaterialTheme.typography.titleLargeEmphasized)
         },
         actions = persistentListOf(
-            onNavigateToSupportScreen,
             onNavigateToAboutScreen,
             onNavigateToSettingsScreen
         ),
         actionsIcons = persistentListOf(
-            painterResource(R.drawable.ic_favorite),
             painterResource(R.drawable.ic_info),
             painterResource(R.drawable.ic_settings)
         ),
-        actionsElevated = persistentListOf(true, false, false),
-        fabAction = if (pagerState.currentPage == MainScreenPages.HOME.ordinal) {
-            onNavigateToEditWorkout
-        } else null,
-        fabIcon = painterResource(R.drawable.ic_add),
-        fabDescription = stringResource(R.string.create_routine),
-        fabText = stringResource(R.string.create_routine),
+        actionsElevated = persistentListOf(false, false),
         bottomBar = {
             ShortNavigationBar {
                 MainScreenPages.entries.forEach { page ->
@@ -148,6 +140,7 @@ fun SharedTransitionScope.MainScreen(
                     onNavigateToRequestPermissionScreen = onNavigateToRequestPermissionScreen,
                     onNavigateToWorkout = onNavigateToWorkout,
                     onNavigateToTutorialScreen = onNavigateToTutorialScreen,
+                    onCreateRoutine = onNavigateToEditWorkout,
                     animatedVisibilityScope = animatedVisibilityScope
                 )
 

@@ -21,7 +21,7 @@ plugins {
 // AbraFit: one place for the version. versionCode = 100000 + base, where base is
 // ((major*100 + minor)*100 + patch)*100 + (99 for a release, or the pre-release number).
 // The in-app updater (org.librefit.update.Updater) reads the same scheme from release tags vX.Y.Z.
-val abraFitVersion = "0.5.0"
+val abraFitVersion = "0.6.0"
 val abraFitVersionCode: Int = run {
     val m = Regex("""(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z-]+?(\.(\d+))?)?""").matchEntire(abraFitVersion)!!
     val (major, minor, patch) = m.groupValues.subList(1, 4).map { it.toInt() }
@@ -82,9 +82,9 @@ android {
         // Every release must be signed with this same key, or Android refuses to update over it.
         create("abrafit") {
             storeFile = file(System.getenv("ABRAFIT_KEYSTORE") ?: "/home/claude/v3/keys/abrafit.jks")
-            storePassword = System.getenv("ABRAFIT_KEYSTORE_PASSWORD") ?: "abrafit2026"
+            storePassword = System.getenv("ABRAFIT_KEYSTORE_PASSWORD")
             keyAlias = System.getenv("ABRAFIT_KEY_ALIAS") ?: "abrafit"
-            keyPassword = System.getenv("ABRAFIT_KEY_PASSWORD") ?: "abrafit2026"
+            keyPassword = System.getenv("ABRAFIT_KEY_PASSWORD")
         }
     }
 
@@ -126,6 +126,21 @@ android {
     buildFeatures {
         compose = true
     }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.maxHeapSize = "3g"
+                it.systemProperty("robolectric.graphicsMode", "NATIVE")
+                it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+                it.systemProperty("roborazzi.test.record", "true")
+                // Optional mirror for the Android images Robolectric downloads
+                System.getenv("ROBOLECTRIC_REPO")?.let { url -> it.systemProperty("robolectric.dependency.repo.url", url) }
+            }
+        }
+    }
+    // Room migration tests read the exported schemas; debug only, never in a release
+    sourceSets.getByName("debug").assets.srcDir("schemas")
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -179,6 +194,14 @@ dependencies {
     testImplementation(libs.mockk.android)
     testImplementation(libs.mockk.agent)
     testImplementation(libs.koin.test)
+    // AbraFit: real screenshots and database tests on the JVM
+    testImplementation("org.robolectric:robolectric:4.16.1")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.84.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.84.0")
+    testImplementation("androidx.room:room-testing:2.8.5")
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.ui.test.junit4)
+    testImplementation(libs.androidx.junit)
 
     // Instrumented test
     // kotlin-test-junit compiles kotlin.test annotations to JUnit 4 for AndroidJUnitRunner

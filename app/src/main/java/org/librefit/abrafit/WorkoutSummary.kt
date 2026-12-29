@@ -74,7 +74,8 @@ object WorkoutSummaryCalculator {
             val previousReps = previous.exercisesWithSets.sumOf { e ->
                 e.sets.filter { it.completed }.sumOf { it.reps }
             }
-            repsChange = totalReps - previousReps
+            // A past workout without reps written down is not a comparison
+            if (previousReps > 0) repsChange = totalReps - previousReps
         }
 
         val records = mutableListOf<PersonalRecord>()

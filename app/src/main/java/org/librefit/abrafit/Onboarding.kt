@@ -86,6 +86,7 @@ fun AbraFitOnboardingHost(
                     AbraFitSeeder.seedPlan(plan, lumbar == true, workoutRepository, datasetRepository)
                 }
             }
+            if (createPlan) preferences.saveAbraFitPlanVersion(AbraFitSeeder.PLAN_VERSION)
             preferences.saveAbraFitOnboarding(level, days)
         }
     }

@@ -20,7 +20,8 @@ sealed interface Route : NavKey {
 
     @Serializable
     data class BeforeSavingScreen(
-        val runningWorkoutId: Long
+        val runningWorkoutId: Long,
+        val guided: Boolean = false
     ) : Route
 
     @Serializable

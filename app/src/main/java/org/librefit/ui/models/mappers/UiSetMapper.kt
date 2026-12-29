@@ -18,6 +18,7 @@ fun Set.toUi(): UiSet {
         reps = this.reps,
         elapsedTime = this.elapsedTime,
         completed = this.completed,
+        rir = this.rir,
         exerciseId = this.exerciseId
     )
 }
@@ -29,6 +30,7 @@ fun UiSet.toEntity(): Set {
         reps = this.reps,
         elapsedTime = this.elapsedTime,
         completed = this.completed,
+        rir = this.rir,
         exerciseId = this.exerciseId
     )
 }

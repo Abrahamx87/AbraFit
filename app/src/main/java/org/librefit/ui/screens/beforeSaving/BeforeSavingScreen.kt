@@ -38,6 +38,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -212,7 +215,7 @@ fun SharedTransitionScope.BeforeSavingScreen(
         volumeExercises = volume,
         animatedVisibilityScope = animatedVisibilityScope,
         useScrollWheelForInput = useScrollWheelForInput,
-        askToUpdateRoutine = routineUpdateMode == RoutineUpdateMode.ASK && routine.title != "",
+        askToUpdateRoutine = !route.guided && routineUpdateMode == RoutineUpdateMode.ASK && routine.title != "",
         isTitleTooLong = viewModel.isTitleTooLong(),
         isTitleEmpty = viewModel.isTitleEmpty(),
         updateWorkoutTitle = viewModel::updateWorkoutTitle,
@@ -287,21 +290,51 @@ fun SharedTransitionScope.BeforeSavingScreenContent(
         }
     }
 
+    // AbraFit: details stay closed unless something is missing
+    var showDetails by rememberSaveable { mutableStateOf(false) }
+
     LibreFitScaffold(
-        title = AnnotatedString(stringResource(R.string.overview)),
+        title = AnnotatedString("Resultados"),
         navigateBack = onNavigateBack,
-        actions = persistentListOf({
-            if (askToUpdateRoutine) {
-                showUpdateRoutineDialog()
-            } else {
-                saveExercisesWithWorkout()
-                onNavigateToSuccessScreen()
+        bottomBar = {
+            androidx.compose.material3.Button(
+                onClick = {
+                    if (askToUpdateRoutine) {
+                        showUpdateRoutineDialog()
+                    } else {
+                        saveExercisesWithWorkout()
+                        onNavigateToSuccessScreen()
+                    }
+                },
+                enabled = !isTitleEmpty && !isTitleTooLong,
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                    contentColor = androidx.compose.ui.graphics.Color(0xFF190A04)
+                ),
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 14.dp)
+                    .fillMaxWidth()
+                    .height(68.dp)
+            ) {
+                Text("Guardar entrenamiento", style = MaterialTheme.typography.titleLarge)
             }
-        }),
-        actionsDescription = persistentListOf(stringResource(R.string.save)),
-        actionsEnabled = persistentListOf(!isTitleEmpty && !isTitleTooLong)
+        }
     ) { innerPadding ->
         LibreFitLazyColumn(innerPadding = innerPadding) {
+            if (summary != null) {
+                item {
+                    org.librefit.abrafit.WorkoutSummaryCard(summary)
+                }
+            }
+            if (!showDetails && !isTitleEmpty && !isTitleTooLong) {
+                item {
+                    TextButton(onClick = { showDetails = true }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Editar detalles", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                return@LibreFitLazyColumn
+            }
             item {
                 OutlinedTextField(
                     shape = MaterialTheme.shapes.large,
@@ -340,11 +373,6 @@ fun SharedTransitionScope.BeforeSavingScreenContent(
                     onValueChange = updateWorkoutNotes,
                     label = { Text(text = stringResource(id = R.string.notes)) },
                 )
-            }
-            if (summary != null) {
-                item {
-                    org.librefit.abrafit.WorkoutSummaryCard(summary)
-                }
             }
             item {
                 HeadlineText(stringResource(R.string.statistics), InfoMode.BEFORE_SAVING_STATS)

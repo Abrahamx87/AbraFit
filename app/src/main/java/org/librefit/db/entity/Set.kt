@@ -57,5 +57,7 @@ data class Set(
     val reps: Int = 0,
     val elapsedTime: Int = 0,
     val completed: Boolean = false,
+    /** AbraFit: repetitions in reserve reported after the set; null when not answered. */
+    val rir: Int? = null,
     val exerciseId: Long = 0// Foreign key reference to Exercise
 )

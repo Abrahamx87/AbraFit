@@ -145,6 +145,7 @@ class NotificationHelper(
         isStopwatchPaused: Boolean,
         restTime: Int = 0,
         initialRestTime: Int = 0,
+        nextUp: String = "",
     ) {
         val builder = workoutNotificationBuilder
 
@@ -177,9 +178,8 @@ class NotificationHelper(
                     )
                 )
                 .setContentText(
-                    appContext.getString(R.string.time) + ": " + formatTime(
-                        timeInSeconds
-                    )
+                    if (nextUp.isNotBlank()) "Sigue: $nextUp"
+                    else appContext.getString(R.string.time) + ": " + formatTime(timeInSeconds)
                 )
                 .addAction(
                     R.drawable.ic_replay_10,

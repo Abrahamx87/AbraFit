@@ -11,6 +11,10 @@ package org.librefit.services
 import android.app.Service
 import android.content.Intent
 import android.os.IBinder
+import android.os.PowerManager
+import android.os.SystemClock
+import android.os.VibrationEffect
+import android.os.Vibrator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -85,6 +89,10 @@ class WorkoutService : Service() {
         private val _restTime = MutableStateFlow(0)
         val restTime: StateFlow<Int> = _restTime
 
+        /** AbraFit: what comes after this rest, shown in the notification. */
+        @Volatile
+        var nextUp: String = ""
+
         const val EXTRA_INITIAL_REST_TIME = "EXTRA_INITIAL_REST_TIME"
         const val EXTRA_ADD_TEN_SECONDS = "EXTRA_ADD_TEN_SECONDS"
         const val EXTRA_IS_FOCUSED = "EXTRA_IS_FOCUSED"
@@ -103,6 +111,7 @@ class WorkoutService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         serviceScope.cancel()
+        releaseWakeLock()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -123,9 +132,11 @@ class WorkoutService : Service() {
 
                 restTimerJob?.cancel()
                 this.initialRestTime = initialRestTime
+                restEndsAt = SystemClock.elapsedRealtime() + initialRestTime * 1000L
                 _restTime.update { initialRestTime }
 
-                startRestTimer()
+                // 0 means "skip the rest": stop quietly, without alert
+                if (initialRestTime > 0) startRestTimer() else releaseWakeLock()
             }
 
             WorkoutServiceActions.ADD_TEN_SECONDS_TO_REST_TIMER -> {
@@ -157,6 +168,8 @@ class WorkoutService : Service() {
         _timeElapsed.update { 0 }
         _restTime.update { 0 }
         initialRestTime = 0
+        nextUp = ""
+        releaseWakeLock()
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -171,14 +184,15 @@ class WorkoutService : Service() {
         stopwatchJob?.cancel()
 
         stopwatchJob = serviceScope.launch {
+            // Real clock: a plain counter falls behind while the phone sleeps
+            var last = SystemClock.elapsedRealtime()
             while (true) {
                 delay(1000.milliseconds)
 
+                val seconds = ((SystemClock.elapsedRealtime() - last) / 1000).toInt()
+                last += seconds * 1000L
                 if (!isStopwatchPaused.value) {
-                    _timeElapsed.update {
-                        // TODO: use a more accurate calculation
-                        it + 1
-                    }
+                    _timeElapsed.update { it + seconds }
                 }
 
                 if (isFocused) {
@@ -189,7 +203,8 @@ class WorkoutService : Service() {
                     timeElapsed.value,
                     isStopwatchPaused.value,
                     restTime.value,
-                    initialRestTime
+                    initialRestTime,
+                    nextUp
                 )
             }
         }
@@ -203,12 +218,38 @@ class WorkoutService : Service() {
 
     private var restTimerJob: Job? = null
 
+    /** End of the rest in [SystemClock.elapsedRealtime], so it is exact with the screen off. */
+    private var restEndsAt = 0L
+    private var wakeLock: PowerManager.WakeLock? = null
+
+    private fun holdWakeLock(milliseconds: Long) {
+        releaseWakeLock()
+        wakeLock = getSystemService(PowerManager::class.java)
+            ?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "AbraFit:rest")
+            ?.apply { acquire(milliseconds + 5_000) }
+    }
+
+    private fun releaseWakeLock() {
+        wakeLock?.let { if (it.isHeld) it.release() }
+        wakeLock = null
+    }
+
+    private fun vibrate() {
+        @Suppress("DEPRECATION")
+        getSystemService(Vibrator::class.java)
+            ?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 250, 120, 250, 120, 400), -1))
+    }
+
     private fun startRestTimer() {
+        holdWakeLock(restEndsAt - SystemClock.elapsedRealtime())
         restTimerJob = serviceScope.launch {
             while (restTime.value > 0) {
-                delay(1000.milliseconds)
-                _restTime.update { (it - 1).coerceAtLeast(0) }
+                delay(200.milliseconds)
+                val left = restEndsAt - SystemClock.elapsedRealtime()
+                _restTime.update { if (left <= 0) 0 else ((left + 999) / 1000).toInt() }
             }
+            vibrate()
+            releaseWakeLock()
             if (!isFocused) {
                 notificationHelper.notifyTimerIsOver()
             }
@@ -218,16 +259,10 @@ class WorkoutService : Service() {
     }
 
     private fun modifyRestTimer(addTenSeconds: Boolean) {
-        _restTime.update { currentRestTime ->
-            if (addTenSeconds) {
-                currentRestTime + 10
-            } else {
-                if (currentRestTime > 10) {
-                    currentRestTime - 10
-                } else {
-                    0
-                }
-            }.coerceAtLeast(0)
-        }
+        if (restTime.value == 0) return
+        restEndsAt += if (addTenSeconds) 10_000L else -10_000L
+        val left = (restEndsAt - SystemClock.elapsedRealtime()).coerceAtLeast(0)
+        if (left > 0) holdWakeLock(left)
+        _restTime.update { ((left + 999) / 1000).toInt() }
     }
 }

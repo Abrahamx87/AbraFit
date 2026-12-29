@@ -38,13 +38,6 @@ fun WorkoutSummaryCard(summary: WorkoutSummary, modifier: Modifier = Modifier) {
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Text(
-                text = stringResource(R.string.abrafit_results).uppercase(),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold
-            )
-
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 StatTile(
                     value = "${summary.completedSets}/${summary.totalSets}",
@@ -84,7 +77,7 @@ fun WorkoutSummaryCard(summary: WorkoutSummary, modifier: Modifier = Modifier) {
 
             if (summary.records.isNotEmpty()) {
                 HorizontalDivider()
-                Section("🏆  " + stringResource(R.string.abrafit_new_records)) {
+                Section(stringResource(R.string.abrafit_new_records)) {
                     summary.records.forEach { r ->
                         Text(r.exerciseName, fontWeight = FontWeight.SemiBold)
                         Text(
@@ -98,7 +91,7 @@ fun WorkoutSummaryCard(summary: WorkoutSummary, modifier: Modifier = Modifier) {
 
             if (summary.increaseLoad.isNotEmpty()) {
                 HorizontalDivider()
-                Section("⬆️  " + stringResource(R.string.abrafit_increase_load)) {
+                Section(stringResource(R.string.abrafit_increase_load)) {
                     summary.increaseLoad.forEach { Text("• $it") }
                     Text(
                         stringResource(R.string.abrafit_increase_load_why),
@@ -110,7 +103,7 @@ fun WorkoutSummaryCard(summary: WorkoutSummary, modifier: Modifier = Modifier) {
 
             if (summary.belowRange.isNotEmpty()) {
                 HorizontalDivider()
-                Section("↩️  " + stringResource(R.string.abrafit_below_range)) {
+                Section(stringResource(R.string.abrafit_below_range)) {
                     summary.belowRange.forEach { Text("• $it") }
                     Text(
                         stringResource(R.string.abrafit_below_range_why),

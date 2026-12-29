@@ -104,6 +104,7 @@ fun SharedTransitionScope.HomeScreen(
     onNavigateToWorkout: (Long) -> Unit,
     onNavigateToTutorialScreen: () -> Unit,
     animatedVisibilityScope: AnimatedVisibilityScope,
+    onCreateRoutine: () -> Unit = {},
     viewModel: HomeScreenViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
@@ -150,6 +151,8 @@ fun SharedTransitionScope.HomeScreen(
 
     val showBeginnerGuide by viewModel.showBeginnerGuide.collectAsStateWithLifecycle()
 
+    val planUpdateAvailable by viewModel.planUpdateAvailable.collectAsStateWithLifecycle()
+
     val daysSinceLastWorkout by viewModel.daysSinceLastWorkout.collectAsStateWithLifecycle()
 
     HomeScreenContent(
@@ -157,6 +160,9 @@ fun SharedTransitionScope.HomeScreen(
         daysSinceLastWorkout = daysSinceLastWorkout,
         showBeginnerGuide = showBeginnerGuide,
         dismissBeginnerGuide = viewModel::dismissBeginnerGuide,
+        planUpdateAvailable = planUpdateAvailable,
+        updatePlan = viewModel::updatePlan,
+        onCreateRoutine = onCreateRoutine,
         onNavigateToInfoWorkout = onNavigateToInfoWorkout,
         onNavigateToTutorialScreen = onNavigateToTutorialScreen,
         runningWorkout = runningWorkout,
@@ -180,7 +186,7 @@ fun SharedTransitionScope.HomeScreen(
 
 @OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun SharedTransitionScope.HomeScreenContent(
+internal fun SharedTransitionScope.HomeScreenContent(
     onNavigateToInfoWorkout: (Long) -> Unit,
     onNavigateToTutorialScreen: () -> Unit,
     routines: List<UiWorkout>,
@@ -194,7 +200,10 @@ private fun SharedTransitionScope.HomeScreenContent(
     nextRoutine: UiWorkout? = null,
     daysSinceLastWorkout: Long? = null,
     showBeginnerGuide: Boolean = false,
-    dismissBeginnerGuide: () -> Unit = {}
+    dismissBeginnerGuide: () -> Unit = {},
+    planUpdateAvailable: Boolean = false,
+    updatePlan: () -> Unit = {},
+    onCreateRoutine: () -> Unit = {}
 ) {
     val showConfirmDeleteRunningWorkoutDialog = rememberSaveable { mutableStateOf(false) }
 
@@ -214,7 +223,7 @@ private fun SharedTransitionScope.HomeScreenContent(
     }
 
     val showModalBottomSheet = rememberSaveable {
-        mutableStateOf(showKeepAndroidOpen)
+        mutableStateOf(false) // AbraFit: no promo sheet over Home
     }
 
     if(showModalBottomSheet.value) {
@@ -266,89 +275,28 @@ private fun SharedTransitionScope.HomeScreenContent(
     }
 
     LibreFitLazyColumn(lazyListState = lazyListState) {
-        item {
-            val infiniteTransition = rememberInfiniteTransition()
-            val animatedColor by infiniteTransition.animateColor(
-                initialValue = Color.Transparent,
-                targetValue = MaterialTheme.colorScheme.secondary.copy(alpha = 0.8f),
-                animationSpec = infiniteRepeatable(
-                    animation = tween(1000),
-                    repeatMode = RepeatMode.Reverse
-                ),
-            )
-            val shape = MaterialTheme.shapes.extraLarge
-            ElevatedCard(
-                shape = shape,
-                modifier = Modifier.drawWithCache {
-                    onDrawWithContent {
-                        drawContent()
-
-                        if (runningWorkout != null) {
-                            drawOutline(
-                                outline = shape.createOutline(size, layoutDirection, this),
-                                color = animatedColor,
-                                style = Stroke(width = 5f)
-                            )
-                        }
-                    }
-                }
-            ) {
-                LibreFitButton(
-                    text = stringResource(if (runningWorkout != null) R.string.resume_workout else R.string.start_empty_workout),
-                    icon = painterResource(R.drawable.ic_play_arrow),
-                    onClick = {
-                        navigateToRoutine(runningWorkout?.id ?: 0)
-                    },
-                )
-                AnimatedVisibility(runningWorkout != null) {
-                    Column(
-                        modifier = Modifier
-                            .padding(15.dp)
-                            .fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                stringResource(R.string.elapsed_time) + ": " + Formatter.formatTime(
-                                    runningWorkout?.timeElapsed ?: 0
-                                )
-                            )
-
-                            IconButton(
-                                enabled = runningWorkout != null,
-                                onClick = {
-                                    showConfirmDeleteRunningWorkoutDialog.value = true
-                                }
-                            ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_delete),
-                                    contentDescription = stringResource(R.string.delete)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-
         if (showBeginnerGuide) {
             item(key = "abrafit_beginner_guide") {
                 org.librefit.abrafit.BeginnerGuideCard(onDismiss = dismissBeginnerGuide)
             }
         }
 
-        if (nextRoutine != null && runningWorkout == null) {
-            item(key = "abrafit_next_session") {
-                NextSessionCard(
-                    routine = nextRoutine,
+        val today = runningWorkout ?: nextRoutine
+        if (today != null) {
+            item(key = "abrafit_today") {
+                org.librefit.abrafit.TodayCard(
+                    routineTitle = today.title,
                     daysSinceLastWorkout = daysSinceLastWorkout,
-                    onStart = { navigateToRoutine(nextRoutine.id) }
+                    minutesDone = runningWorkout?.let { it.timeElapsed / 60 },
+                    onStart = { navigateToRoutine(today.id) },
+                    onDiscard = { showConfirmDeleteRunningWorkoutDialog.value = true }
                 )
+            }
+        }
+
+        if (planUpdateAvailable && runningWorkout == null) {
+            item(key = "abrafit_plan_update") {
+                org.librefit.abrafit.PlanUpdateCard(onAccept = updatePlan)
             }
         }
 
@@ -407,7 +355,7 @@ private fun SharedTransitionScope.HomeScreenContent(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(15.dp),
+                            .padding(start = 20.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Row(
@@ -417,7 +365,7 @@ private fun SharedTransitionScope.HomeScreenContent(
                         ) {
                             Text(
                                 text = routine.title,
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = MaterialTheme.typography.titleMedium,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 fontWeight = FontWeight.SemiBold,
@@ -430,6 +378,20 @@ private fun SharedTransitionScope.HomeScreenContent(
                                         animatedVisibilityScope = animatedVisibilityScope
                                     )
                             )
+                            if (!isReorderingEnabled) {
+                                IconButton(
+                                    onClick = {
+                                        if (runningWorkout != null) routineIdToStart.value = routine.id
+                                        else navigateToRoutine(routine.id)
+                                    }
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_play_arrow),
+                                        contentDescription = stringResource(R.string.start_routine),
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
                             AnimatedContent(
                                 targetState = isReorderingEnabled,
                                 label = "DragHandleTransition"
@@ -506,18 +468,22 @@ private fun SharedTransitionScope.HomeScreenContent(
                                 }
                             }
                         }
-                        LibreFitButton(
-                            text = stringResource(R.string.start_routine),
-                            icon = painterResource(R.drawable.ic_play_arrow),
-                            elevated = false,
-                            enabled = !isReorderingEnabled
-                        ) {
-                            if (runningWorkout != null) {
-                                routineIdToStart.value = routine.id
-                            } else {
-                                navigateToRoutine(routine.id)
-                            }
-                        }
+                    }
+                }
+            }
+        }
+
+        item(key = "abrafit_more") {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                androidx.compose.material3.TextButton(onClick = onCreateRoutine) {
+                    Text(stringResource(R.string.create_routine), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (runningWorkout == null) {
+                    androidx.compose.material3.TextButton(onClick = { navigateToRoutine(0) }) {
+                        Text(stringResource(R.string.start_empty_workout), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -625,71 +591,6 @@ fun HomeScreenPreview() {
                         )
                     }
                 }
-            }
-        }
-    }
-}
-
-
-/**
- * AbraFit: tarjeta grande con la siguiente sesión de la rotación y la regla de compensación
- * según los días sin entrenar.
- */
-@Composable
-private fun NextSessionCard(
-    routine: UiWorkout,
-    daysSinceLastWorkout: Long?,
-    onStart: () -> Unit
-) {
-    val hint = when {
-        daysSinceLastWorkout == null -> stringResource(R.string.abrafit_hint_first)
-        daysSinceLastWorkout <= 3 -> stringResource(R.string.abrafit_hint_on_track)
-        daysSinceLastWorkout <= 6 -> stringResource(R.string.abrafit_hint_missed)
-        daysSinceLastWorkout <= 13 -> stringResource(R.string.abrafit_hint_one_week)
-        else -> stringResource(R.string.abrafit_hint_long_break)
-    }
-    androidx.compose.material3.Card(
-        shape = MaterialTheme.shapes.extraLarge,
-        colors = androidx.compose.material3.CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
-        ),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.abrafit_next_session).uppercase(),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = routine.title.ifBlank { stringResource(R.string.abrafit_next_session) },
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Black
-            )
-            if (daysSinceLastWorkout != null) {
-                Text(
-                    text = stringResource(R.string.abrafit_days_since, daysSinceLastWorkout.toInt()),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            }
-            Text(text = hint, style = MaterialTheme.typography.bodyMedium)
-            androidx.compose.material3.Button(
-                onClick = onStart,
-                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.onPrimary,
-                    contentColor = MaterialTheme.colorScheme.primary
-                ),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(painter = painterResource(R.drawable.ic_play_arrow), contentDescription = null)
-                Text(
-                    text = "  " + stringResource(R.string.abrafit_start),
-                    fontWeight = FontWeight.Bold
-                )
             }
         }
     }

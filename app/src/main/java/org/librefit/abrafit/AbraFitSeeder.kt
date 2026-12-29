@@ -16,19 +16,24 @@ import org.librefit.db.repository.DatasetRepository
 import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.SetMode
 import org.librefit.enums.WorkoutState
+import org.librefit.models.Weight
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Preloads Abraham's Full Body A-B-C routines the first time the app runs.
+ * Abraham's Full Body A-B-C, version 2. The reason for every position is in [Why].
  *
- * Supersets: A1 → 60 s → A2 → 2 min → repeat. LibreFit has no superset entity, so the
- * pairing lives in the notes and in the rest time of each exercise (60 s after A1,
- * 120 s after A2). Heavy compounds done alone rest 3 min (180 s).
+ * Rules: each day a different muscle goes first; compounds before the isolations that share their
+ * muscles; supersets pair opposite or unrelated muscles; no leg press or deadlift, and rows are
+ * always supported. Superset pairs live in the notes ("Superserie A1") and in the rest time: 60 s
+ * to change exercise, 120 s to repeat. "Prioridad" marks what grows in the long session.
  *
- * Rep ranges are written as "6–8 reps" in the notes: the workout summary reads them to
- * tell you when to add load (double progression).
+ * Direct sets per week (normal / long): chest 8/11, back 8/11, side delts 6/9, quads 6, hamstrings 4,
+ * glutes 4, biceps 4, triceps 4, calves 4.
  */
 object AbraFitSeeder {
+
+    /** Raise it when the A-B-C routines change: the app then offers the update. */
+    const val PLAN_VERSION = 2
 
     private data class Item(
         val id: String,
@@ -38,47 +43,45 @@ object AbraFitSeeder {
         val tip: String = "",
         val mode: SetMode = SetMode.LOAD,
         val sets: Int = 2,
+        val priority: Boolean = false,
     )
 
     private const val COMPOUND = "6–8 reps · RIR 1–2"
     private const val ISOLATION = "8–12 reps · RIR 0–1"
 
     private val dayA = "Día A · Full Body" to listOf(
-        Item("Hack_Squat", COMPOUND, "Sola", 180, "Espalda bien apoyada en el respaldo. 1–2 series de aproximación antes."),
-        Item("Incline_Dumbbell_Press", COMPOUND, "Superserie A1", 60, "Aproximación ligera antes de la primera serie."),
-        Item("Seated_Leg_Curl", ISOLATION, "Superserie A2", 120, "Cadera pegada al asiento; baja lento (2–3 s)."),
-        Item("Lying_T-Bar_Row", COMPOUND, "Superserie B1", 60, "Pecho apoyado: cero carga en la zona lumbar."),
-        Item("Standing_Calf_Raises", ISOLATION, "Superserie B2", 120, "Pausa de 1 s abajo, estirado."),
-        Item("Side_Lateral_Raise", ISOLATION, "Superserie C1", 60),
-        Item("Cable_Rope_Overhead_Triceps_Extension", ISOLATION, "Superserie C2", 120, "Codos arriba: trabaja la cabeza larga en estiramiento."),
+        Item("Hack_Squat", COMPOUND, "Sola", 180, "Espalda y cadera pegadas al respaldo."),
+        Item("Incline_Dumbbell_Press", COMPOUND, "Superserie A1", 60, "Codos a 45° del cuerpo.", priority = true),
+        Item("Lying_T-Bar_Row", COMPOUND, "Superserie A2", 120, "Pecho siempre pegado al apoyo.", priority = true),
+        Item("Seated_Leg_Curl", ISOLATION, "Superserie B1", 60, "Cadera pegada al asiento y baja lento.", priority = true),
+        Item("Side_Lateral_Raise", ISOLATION, "Superserie B2", 120, "Sube hasta el hombro, sin impulso.", priority = true),
+        Item("Cable_Rope_Overhead_Triceps_Extension", ISOLATION, "Superserie C1", 60, "Codos arriba y quietos."),
+        Item("Standing_Calf_Raises", ISOLATION, "Superserie C2", 120, "Pausa de 1 segundo abajo."),
+        Item("Pallof_Press", "10–12 reps por lado · RIR 1–2", "Sola", 90, "No dejes que la polea te gire."),
     )
 
     private val dayB = "Día B · Full Body" to listOf(
-        Item("Wide-Grip_Lat_Pulldown", COMPOUND, "Superserie A1", 60, "Aproximación ligera antes."),
-        Item("Leg_Extensions", ISOLATION, "Superserie A2", 120),
-        Item("Barbell_Bench_Press_-_Medium_Grip", COMPOUND, "Superserie B1", 60, "1–2 series de aproximación."),
-        Item("Seated_Cable_Rows", COMPOUND, "Superserie B2", 120, "Torso quieto, sin balancearte con la espalda baja."),
-        Item("Barbell_Hip_Thrust", COMPOUND, "Sola", 180, "Barbilla al pecho y costillas abajo: sin hiperextender la lumbar."),
-        Item("Butterfly", ISOLATION, "Superserie C1", 60),
-        Item("Incline_Dumbbell_Curl", ISOLATION, "Superserie C2", 120, "Brazo detrás del cuerpo: bíceps en estiramiento."),
-        Item("Cable_Rear_Delt_Fly", ISOLATION, "Superserie D1", 60),
-        Item("Pallof_Press", "10–12 reps por lado · RIR 1–2", "Superserie D2", 120, "Core anti-rotación, amigable con la espalda baja."),
+        Item("Barbell_Bench_Press_-_Medium_Grip", COMPOUND, "Superserie A1", 60, "Omóplatos juntos y pies firmes.", priority = true),
+        Item("Wide-Grip_Lat_Pulldown", COMPOUND, "Superserie A2", 120, "Lleva los codos hacia abajo, sin echarte atrás.", priority = true),
+        Item("Barbell_Hip_Thrust", COMPOUND, "Sola", 180, "Barbilla al pecho y costillas abajo; no arquees la espalda."),
+        Item("Leg_Extensions", ISOLATION, "Superserie B1", 60, "Aprieta 1 segundo arriba.", priority = true),
+        Item("Side_Lateral_Raise", ISOLATION, "Superserie B2", 120, "Sube hasta el hombro, sin impulso.", priority = true),
+        Item("Butterfly", ISOLATION, "Superserie C1", 60, "Codos un poco doblados todo el tiempo."),
+        Item("Seated_Cable_Rows", COMPOUND, "Superserie C2", 120, "Torso quieto; no te balancees."),
+        Item("Incline_Dumbbell_Curl", ISOLATION, "Superserie D1", 60, "Deja el brazo colgar detrás del cuerpo."),
+        Item("Cable_Rear_Delt_Fly", ISOLATION, "Superserie D2", 120, "Poco peso y brazos casi estirados."),
     )
 
     private val dayC = "Día C · Full Body" to listOf(
-        Item("One-Arm_Dumbbell_Row", COMPOUND, "Superserie A1", 60, "Mano y rodilla en el banco para apoyar la espalda."),
-        Item("Leg_Extensions", ISOLATION, "Superserie A2", 120),
-        Item("Seated_Leg_Curl", ISOLATION, "Superserie B1", 60),
-        Item("Side_Lateral_Raise", ISOLATION, "Superserie B2", 120),
-        Item("Barbell_Hip_Thrust", COMPOUND, "Sola", 180, "Barbilla al pecho y costillas abajo."),
-        Item("Triceps_Pushdown_-_Rope_Attachment", ISOLATION, "Superserie C1", 60),
-        Item("Hammer_Curls", ISOLATION, "Superserie C2", 120),
-        Item("Standing_Calf_Raises", ISOLATION, "Superserie D1", 60),
-        Item(
-            "Bird_Dog", "6–8 reps por lado · pausa 8–10 s", "Superserie D2", 120,
-            "McGill Big 3: curl-up McGill, plancha lateral y bird dog. Protege la zona lumbar.",
-            mode = SetMode.BODYWEIGHT
-        ),
+        Item("Barbell_Hip_Thrust", COMPOUND, "Sola", 180, "Barbilla al pecho y costillas abajo; no arquees la espalda."),
+        Item("One-Arm_Dumbbell_Row", "6–8 reps por lado · RIR 1–2", "Superserie A1", 60, "Mano y rodilla en el banco.", priority = true),
+        Item("Leverage_Chest_Press", COMPOUND, "Superserie A2", 120, "Manijas a la mitad del pecho.", priority = true),
+        Item("Leg_Extensions", ISOLATION, "Superserie B1", 60, "Aprieta 1 segundo arriba."),
+        Item("Seated_Leg_Curl", ISOLATION, "Superserie B2", 120, "Cadera pegada al asiento y baja lento."),
+        Item("Side_Lateral_Raise", ISOLATION, "Superserie C1", 60, "Sube hasta el hombro, sin impulso.", priority = true),
+        Item("Hammer_Curls", ISOLATION, "Superserie C2", 120, "Codos pegados al cuerpo.", priority = true),
+        Item("Cable_Rope_Overhead_Triceps_Extension", ISOLATION, "Superserie D1", 60, "Codos arriba y quietos."),
+        Item("Standing_Calf_Raises", ISOLATION, "Superserie D2", 120, "Pausa de 1 segundo abajo."),
     )
 
     private const val BEGINNER_COMPOUND = "10–12 reps · RIR 2–3"
@@ -149,32 +152,64 @@ object AbraFitSeeder {
                         position = index,
                         notes = routineNote
                     ),
-                    exercisesWithSets = items
-                        .filter { it.id in known }
-                        .mapIndexed { position, item ->
-                            ExerciseWithSets(
-                                exercise = Exercise(
-                                    idExerciseDC = item.id,
-                                    notes = buildString {
-                                        if (item.label.isNotBlank()) {
-                                            append(item.label)
-                                            append(" · ")
-                                        }
-                                        append(item.sets)
-                                        append(" × ")
-                                        append(item.reps)
-                                        if (item.tip.isNotBlank()) {
-                                            append("\n")
-                                            append(item.tip)
-                                        }
-                                    },
-                                    setMode = item.mode,
-                                    restTime = item.rest,
-                                    position = position
-                                ),
-                                sets = List(item.sets) { Set() }
-                            )
-                        }
+                    exercisesWithSets = build(items, known)
+                )
+            )
+        }
+    }
+
+    private fun build(
+        items: List<Item>,
+        known: kotlin.collections.Set<String>,
+        loads: Map<String, List<Weight>> = emptyMap(),
+    ): List<ExerciseWithSets> = items.filter { it.id in known }.mapIndexed { position, item ->
+        ExerciseWithSets(
+            exercise = Exercise(
+                idExerciseDC = item.id,
+                notes = buildString {
+                    if (item.label.isNotBlank()) append(item.label).append(" · ")
+                    append(item.sets).append(" × ").append(item.reps)
+                    if (item.priority) append(" · Prioridad")
+                    if (item.tip.isNotBlank()) append("\n").append(item.tip)
+                },
+                setMode = item.mode,
+                restTime = item.rest,
+                position = position
+            ),
+            sets = List(item.sets) { i ->
+                val saved = loads[item.id].orEmpty()
+                Set(load = saved.getOrNull(i) ?: saved.lastOrNull() ?: Weight.zero())
+            }
+        )
+    }
+
+    /** The exercises of day A (0), B (1) or C (2), for screenshots and tests. */
+    internal fun demo(day: Int, known: kotlin.collections.Set<String>) = build(listOf(dayA, dayB, dayC)[day].second, known)
+
+    private fun matching(title: String) =
+        listOf(dayA, dayB, dayC).firstOrNull { title.startsWith(it.first.take(5)) }
+
+    fun isPlanRoutine(title: String): Boolean = matching(title) != null
+
+    /**
+     * Rewrites the exercises of the A-B-C routines in place. The routines keep their id, so the
+     * rotation and every past workout stay as they are, and the saved loads are carried over.
+     */
+    suspend fun upgradePlan(workoutRepository: WorkoutRepository, datasetRepository: DatasetRepository) {
+        val dataset = withTimeoutOrNull(60.seconds) {
+            datasetRepository.dataset.first { it.isNotEmpty() }
+        } ?: return
+        val known = dataset.map { it.id }.toHashSet()
+        workoutRepository.routines.first().forEach { routine ->
+            val (_, items) = matching(routine.title) ?: return@forEach
+            val current = workoutRepository.getWorkoutWithExercisesAndSets(routine.id)
+            val loads = current.exercisesWithSets.associate { e ->
+                e.exerciseDC.id to e.sets.map { it.load }.filter { it.inKilograms > 0 }
+            }
+            workoutRepository.addWorkoutWithExercisesAndSets(
+                WorkoutWithExercisesAndSets(
+                    workout = routine.copy(notes = "Rotación A→B→C. Superseries: A1 → 60 s → A2 → 2 min → repite."),
+                    exercisesWithSets = build(items, known, loads)
                 )
             )
         }

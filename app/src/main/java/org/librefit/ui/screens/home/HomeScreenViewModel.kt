@@ -31,6 +31,7 @@ import java.time.temporal.ChronoUnit
 class HomeScreenViewModel(
     private val userPreferences: UserPreferencesRepository,
     private val workoutRepository: WorkoutRepository,
+    private val datasetRepository: org.librefit.db.repository.DatasetRepository,
 ) : ViewModel() {
     val requestPermissionNextTime: StateFlow<Boolean> = userPreferences.requestPermissionsNextTime
 
@@ -89,6 +90,20 @@ class HomeScreenViewModel(
         )
 
     val showKeepAndroidOpen = userPreferences.showKeepAndroidOpen
+
+    /** AbraFit: true while the person still has the previous A-B-C routines. */
+    val planUpdateAvailable: StateFlow<Boolean> =
+        combine(userPreferences.abraFitPlanVersion, workoutRepository.routines) { version, list ->
+            version < org.librefit.abrafit.AbraFitSeeder.PLAN_VERSION &&
+                list.any { org.librefit.abrafit.AbraFitSeeder.isPlanRoutine(it.title) }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    fun updatePlan() {
+        viewModelScope.launch {
+            org.librefit.abrafit.AbraFitSeeder.upgradePlan(workoutRepository, datasetRepository)
+            userPreferences.saveAbraFitPlanVersion(org.librefit.abrafit.AbraFitSeeder.PLAN_VERSION)
+        }
+    }
 
     /** AbraFit: the quick guide shows for beginners until they close it. */
     val showBeginnerGuide: StateFlow<Boolean> =

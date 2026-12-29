@@ -47,6 +47,7 @@ private val IS_SUPPORTER_KEY = booleanPreferencesKey("is_supporter")
 private val PAST_VERSION_CODE_KEY = longPreferencesKey("pastVersionCode")
 private val IS_WORKOUT_HEADER_STICKY_KEY = booleanPreferencesKey("is_workout_header_sticky")
 private val ABRAFIT_SEEDED_KEY = booleanPreferencesKey("abrafit_routines_seeded_v1")
+private val ABRAFIT_PLAN_VERSION_KEY = intPreferencesKey("abrafit_plan_version")
 private val ABRAFIT_ONBOARDED_KEY = booleanPreferencesKey("abrafit_onboarded")
 private val ABRAFIT_LEVEL_KEY = stringPreferencesKey("abrafit_level")
 private val ABRAFIT_DAYS_KEY = intPreferencesKey("abrafit_days")
@@ -402,5 +403,12 @@ class UserPreferencesRepository(
 
     suspend fun dismissAbraFitGuide() {
         dataStore.edit { it[ABRAFIT_GUIDE_DISMISSED_KEY] = true }
+    }
+
+    /** AbraFit: version of the A-B-C routines the person has; 1 until they accept the update. */
+    val abraFitPlanVersion: Flow<Int> = dataStore.data.map { it[ABRAFIT_PLAN_VERSION_KEY] ?: 1 }
+
+    suspend fun saveAbraFitPlanVersion(version: Int) {
+        dataStore.edit { it[ABRAFIT_PLAN_VERSION_KEY] = version }
     }
 }

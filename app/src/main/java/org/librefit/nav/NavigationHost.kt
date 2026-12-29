@@ -219,7 +219,7 @@ fun NavigationHost(
                                 backStack.navigate(Route.ExercisesScreen(addExercises = true))
                             },
                             onNavigateToBeforeSavingScreen = dropUnlessResumedNav { workoutId ->
-                                backStack.navigate(Route.BeforeSavingScreen(workoutId))
+                                backStack.navigate(Route.BeforeSavingScreen(workoutId, guided = true))
                             },
                             onNavigateToSuccessScreen = dropUnlessResumed {
                                 backStack.navigate(

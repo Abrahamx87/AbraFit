@@ -32,7 +32,14 @@ import org.librefit.db.relations.WorkoutWithExercisesAndSets
 import org.librefit.db.repository.DatasetRepository
 import org.librefit.db.repository.UserPreferencesRepository
 import org.librefit.db.repository.WorkoutRepository
+import org.librefit.abrafit.SpanishGuides
+import org.librefit.abrafit.guided.GuidedSession
+import org.librefit.abrafit.guided.LoadCoach
+import org.librefit.abrafit.guided.PastSet
 import org.librefit.enums.PreviousPerformanceSet
+import org.librefit.enums.userPreferences.UnitSystem
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import org.librefit.enums.SetMode
 import org.librefit.enums.WorkoutState
 import org.librefit.enums.exercise.Category
@@ -490,7 +497,7 @@ class WorkoutScreenViewModel(
 
 
     fun startRestTimer(initialValue: Int) {
-        initialRestTime = initialValue
+        initialRestTime = initialValue.coerceAtLeast(1)
         workoutServiceManager.startRestTimer(initialValue)
     }
 
@@ -583,6 +590,85 @@ class WorkoutScreenViewModel(
     fun saveDefaultBarWeight(value: Double) {
         viewModelScope.launch {
             userPreferences.saveDefaultBarWeight(value)
+        }
+    }
+
+
+    // ---- AbraFit: guided workout ----
+
+    /** Routines open guided; an empty workout keeps the classic list. */
+    val startsGuided: Boolean = workoutId != 0L
+
+    val guided = GuidedSession(
+        scope = viewModelScope,
+        exercises = exercises,
+        restTime = restTime,
+        coach = {
+            if (userPreferences.unitSystem.value == UnitSystem.METRIC) LoadCoach("kg", 2.5, 1.0)
+            else LoadCoach("lb", 5.0, Weight.KILOGRAMS_TO_POUNDS)
+        },
+        history = ::lastResult,
+        edit = { transform ->
+            _exercises.update { transform(it).withNormalizedExercisePositions() }
+            syncToRepository()
+        },
+        startRest = { seconds, nextUp ->
+            WorkoutService.nextUp = nextUp
+            startRestTimer(seconds)
+        }
+    )
+
+    /** Last time this exercise was done with weight and reps written down, and how many days ago. */
+    private suspend fun lastResult(idExerciseDC: String): Pair<List<PastSet>, Long?> {
+        val past = workoutRepository.getCompletedWorkoutsWithExercisesWithIdExerciseDC(idExerciseDC)
+            .firstOrNull().orEmpty()
+        past.forEach { workout ->
+            val sets = workout.exercisesWithSets.flatMap { it.sets }.sortedBy { it.id }
+                .filter { it.completed && it.reps > 0 && it.load.inKilograms > 0 }
+                .map { PastSet(it.load.inKilograms, it.reps, it.rir) }
+            if (sets.isNotEmpty()) {
+                return sets to ChronoUnit.DAYS.between(workout.workout.completed.toLocalDate(), LocalDate.now())
+            }
+        }
+        return emptyList<PastSet>() to null
+    }
+
+    /** Options with the same muscle when the machine is taken. */
+    suspend fun alternativesTo(idExerciseDC: String): List<UiExerciseWithSets> {
+        val ids = SpanishGuides.alternatives[idExerciseDC].orEmpty()
+        if (ids.isEmpty()) return emptyList()
+        val dataset = datasetRepository.dataset.firstOrNull().orEmpty().associateBy { it.id }
+        return ids.mapNotNull { dataset[it] }.map { dc ->
+            UiExerciseWithSets(
+                exercise = UiExercise(
+                    idExerciseDC = dc.id,
+                    setMode = when (dc.equipment) {
+                        Equipment.BODY_ONLY -> SetMode.BODYWEIGHT
+                        else -> SetMode.LOAD
+                    }
+                ),
+                exerciseDC = dc
+            )
+        }
+    }
+
+    /** Left before the first set: nothing to resume later. */
+    fun discardWorkout(onDone: () -> Unit) {
+        isFocused = false
+        viewModelScope.launch {
+            workoutRepository.setPendingWorkout(null)
+            if (runningWorkoutId.value != 0L) {
+                workoutRepository.deleteWorkout(workout.value.copy(id = runningWorkoutId.value).toEntity())
+            }
+            onDone()
+        }
+    }
+
+    /** Saves first, so the results screen always finds the workout. */
+    fun finishGuided(onSaved: (Long) -> Unit) {
+        viewModelScope.launch {
+            saveRunningWorkout(Triple(workout.value, exercises.value, timeElapsed.value))
+            onSaved(runningWorkoutId.value)
         }
     }
 }
