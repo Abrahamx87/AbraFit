@@ -194,7 +194,7 @@ Their use is governed by the [Trademark Policy](TRADEMARK_POLICY.md) which appli
 > Due to the nature of AI generation, these images may contain inaccuracies and/or artifacts.
 > **They are provided "as is" without any warranty**.
 
-The photos of the exercises used by the AbraFit plan (and their alternatives) are the public domain originals from [free-exercise-db](https://github.com/yuhonas/free-exercise-db). The other images in `app/src/main/assets` are AI generated therefore they are **not subject to copyright** and are **provided without restriction**.
+The photos of the exercises used by the AbraFit plan (and their alternatives) are the public domain originals from [free-exercise-db](https://github.com/yuhonas/free-exercise-db). `Machine_Hip_Thrust` is an original drawing made for AbraFit. The other images in `app/src/main/assets` are AI generated therefore they are **not subject to copyright** and are **provided without restriction**.
 
 They are continuously reviewed and regenerated in order to improve their quality.
 

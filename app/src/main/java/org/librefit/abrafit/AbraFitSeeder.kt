@@ -20,7 +20,7 @@ import org.librefit.models.Weight
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Abraham's Full Body A-B-C, version 3. It uses only the exercises of his own
+ * Abraham's Full Body A-B-C, version 4. It uses only the exercises of his own
  * routine ("Rutina de Hipertrofia Pro"), all of them at least once a week. The reason for every position is in [Why].
  *
  * Rules: each day a different muscle goes first; compounds before the isolations that share their
@@ -34,7 +34,7 @@ import kotlin.time.Duration.Companion.seconds
 object AbraFitSeeder {
 
     /** Raise it when the A-B-C routines change: the app then offers the update. */
-    const val PLAN_VERSION = 3
+    const val PLAN_VERSION = 4
 
     private data class Item(
         val id: String,
@@ -63,11 +63,11 @@ object AbraFitSeeder {
     private val dayB = "Día B · Full Body" to listOf(
         Item("Machine_Shoulder_Military_Press", COMPOUND, "Superserie A1", 60, "Espalda pegada al respaldo; no la arquees.", priority = true),
         Item("Wide-Grip_Lat_Pulldown", COMPOUND, "Superserie A2", 120, "Lleva los codos hacia abajo, sin echarte atrás.", priority = true),
-        Item("Barbell_Hip_Thrust", COMPOUND, "Sola", 180, "Barbilla al pecho y costillas abajo; no arquees la espalda."),
+        Item("Machine_Hip_Thrust", COMPOUND, "Sola", 180, "Barbilla al pecho y costillas abajo; no arquees la espalda."),
         Item("Butterfly", ISOLATION, "Superserie B1", 60, "Codos un poco doblados todo el tiempo.", priority = true),
         Item("Leverage_Iso_Row", COMPOUND, "Superserie B2", 120, "Pecho pegado al apoyo.", priority = true),
         Item("Incline_Dumbbell_Curl", ISOLATION, "Superserie C1", 60, "Deja el brazo colgar detrás del cuerpo."),
-        Item("Cable_Rear_Delt_Fly", ISOLATION, "Superserie C2", 120, "Poco peso y brazos casi estirados."),
+        Item("Reverse_Machine_Flyes", ISOLATION, "Superserie C2", 120, "En la peck deck, sentado al revés. Pecho pegado al respaldo."),
         Item("Thigh_Adductor", ISOLATION, "Superserie D1", 60, "Cierra lento y regresa controlando."),
         Item("Thigh_Abductor", ISOLATION, "Superserie D2", 120, "Abre sin despegar la espalda."),
     )

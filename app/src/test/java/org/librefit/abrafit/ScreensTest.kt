@@ -127,5 +127,7 @@ class ScreensTest {
     @Test fun s20() = guided("20_dia_b", day(1), GuidedState(Phase.PREVIEW))
     @Test fun s21() = guided("21_dia_c", day(2), GuidedState(Phase.PREVIEW))
     @Test fun s22() = guided("22_hombro", day(1), GuidedState(Phase.SET, target = coach.firstSet(6..8, 1..2, emptyList(), null)))
+    @Test fun s24() = guided("24_hip", done(day(1), 4), GuidedState(Phase.SET, target = coach.firstSet(6..8, 1..2, emptyList(), null)))
+    @Test fun s25() = guided("25_posterior", done(day(1), 11), GuidedState(Phase.SET, target = coach.firstSet(8..12, 0..1, emptyList(), null)))
     @Test fun s23() = sheet("23_cambios") { PlanChanges() }
 }

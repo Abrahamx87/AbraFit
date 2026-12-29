@@ -23887,5 +23887,31 @@
       "Zottman_Preacher_Curl/1.webp"
     ],
     "id": "Zottman_Preacher_Curl"
+  },
+  {
+    "name": "Machine Hip Thrust",
+    "force": "push",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "glutes"
+    ],
+    "secondaryMuscles": [
+      "calves",
+      "hamstrings"
+    ],
+    "instructions": [
+      "Sit with your upper back against the pad and the belt or roller across your hips.",
+      "Place your feet hip-width apart so your shins are vertical at the top.",
+      "Drive through your heels and raise your hips until your torso is level.",
+      "Pause for a second and lower under control."
+    ],
+    "category": "strength",
+    "images": [
+      "Machine_Hip_Thrust/0.webp",
+      "Machine_Hip_Thrust/1.webp"
+    ],
+    "id": "Machine_Hip_Thrust"
   }
 ]

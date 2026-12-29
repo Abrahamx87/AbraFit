@@ -108,6 +108,7 @@ internal fun PlanChanges() = Column {
     listOf(
         "El Día A trae los mismos 7 ejercicios que ya hiciste.",
         "B y C traen todos los que faltaban de tu rutina: press de hombro, laterales en polea, tríceps normal, jalón neutro, remo en máquina, aductor, abductor y más.",
+        "Hip thrust en máquina, y hombro posterior en la peck deck, sentado al revés.",
         "Salen press de banca, press de pecho en máquina y Pallof.",
         "Las superseries juntan músculos que no se estorban.",
     ).forEach { Text(it, Modifier.padding(vertical = 5.dp), fontSize = 16.sp, lineHeight = 22.sp) }

@@ -78,8 +78,8 @@ class PlanDatabaseTest {
     @Test fun onlyHisExercises() {
         val his = kotlin.collections.setOf("Incline_Dumbbell_Press", "Machine_Shoulder_Military_Press", "Butterfly", "Standing_Low-Pulley_Deltoid_Raise",
             "Cable_Rope_Overhead_Triceps_Extension", "Triceps_Pushdown", "Wide-Grip_Lat_Pulldown", "Lying_T-Bar_Row", "Leverage_Iso_Row",
-            "Cable_Rear_Delt_Fly", "Incline_Dumbbell_Curl", "Hammer_Curls", "Seated_Leg_Curl", "Hack_Squat", "Leg_Extensions",
-            "Thigh_Adductor", "Thigh_Abductor", "Standing_Calf_Raises", "Barbell_Hip_Thrust", "V-Bar_Pulldown", "Side_Lateral_Raise", "One-Arm_Dumbbell_Row")
+            "Reverse_Machine_Flyes", "Incline_Dumbbell_Curl", "Hammer_Curls", "Seated_Leg_Curl", "Hack_Squat", "Leg_Extensions",
+            "Thigh_Adductor", "Thigh_Abductor", "Standing_Calf_Raises", "Machine_Hip_Thrust", "V-Bar_Pulldown", "Side_Lateral_Raise", "One-Arm_Dumbbell_Row")
         val catalog = Json { ignoreUnknownKeys = true }.decodeFromString<List<ExerciseDC>>(File("src/main/res/raw/exercises.json").readText()).map(SpanishGuides::apply).associateBy { it.id }
         val days = (0..2).map { d -> AbraFitSeeder.demo(d, catalog.keys).map { it.exercise.idExerciseDC } }
         assertEquals(his, days.flatten().toSet())
