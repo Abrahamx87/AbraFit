@@ -62,7 +62,7 @@ class PlanDatabaseTest {
         val routines = repo.routines.first()
         assertEquals(listOf(id), routines.map { it.id }); assertEquals(77L, routines[0].routineId)
         val day = repo.getWorkoutWithExercisesAndSets(id)
-        assertEquals(8, day.exercisesWithSets.size)
+        assertEquals(7, day.exercisesWithSets.size)
         assertEquals(listOf(80.0, 80.0), day.exercisesWithSets.first { it.exerciseDC.id == "Hack_Squat" }.sets.map { it.load.inKilograms })
         assertEquals(2, repo.getCompletedWorkoutsWithExercisesAndSetsFromRoutine(77)[0].exercisesWithSets[0].sets[0].rir)
         // The other two days, and the numbers the app shows
@@ -72,5 +72,22 @@ class PlanDatabaseTest {
             println("PLAN ${r.title}: " + SessionLength.entries.joinToString { l -> GuidedPlanner.withLength(e, l).let { x -> "$l ${x.sumOf { it.sets.size }} series ${GuidedPlanner.estimateMinutes(x)} min" } })
             GuidedPlanner.blocks(e).forEach { b -> println("   " + b.joinToString(" + ") { it.exerciseDC.name + " ×" + it.sets.size + " aprox" + GuidedPlanner.approaches(e, it.exercise.id).size }) }
         }
+    }
+
+    /** Every exercise of his PDF is in the week, and nothing else; each one has guide, photos and reason. */
+    @Test fun onlyHisExercises() {
+        val his = kotlin.collections.setOf("Incline_Dumbbell_Press", "Machine_Shoulder_Military_Press", "Butterfly", "Standing_Low-Pulley_Deltoid_Raise",
+            "Cable_Rope_Overhead_Triceps_Extension", "Triceps_Pushdown", "Wide-Grip_Lat_Pulldown", "Lying_T-Bar_Row", "Leverage_Iso_Row",
+            "Cable_Rear_Delt_Fly", "Incline_Dumbbell_Curl", "Hammer_Curls", "Seated_Leg_Curl", "Hack_Squat", "Leg_Extensions",
+            "Thigh_Adductor", "Thigh_Abductor", "Standing_Calf_Raises", "Barbell_Hip_Thrust", "V-Bar_Pulldown", "Side_Lateral_Raise", "One-Arm_Dumbbell_Row")
+        val catalog = Json { ignoreUnknownKeys = true }.decodeFromString<List<ExerciseDC>>(File("src/main/res/raw/exercises.json").readText()).map(SpanishGuides::apply).associateBy { it.id }
+        val days = (0..2).map { d -> AbraFitSeeder.demo(d, catalog.keys).map { it.exercise.idExerciseDC } }
+        assertEquals(his, days.flatten().toSet())
+        days.forEachIndexed { d, ids -> ids.forEach { id ->
+            assertNotNull(SpanishGuides.name(id), id)
+            val ui = org.librefit.ui.models.UiExerciseWithSets(exerciseDC = catalog.getValue(id).toUi())
+            assertTrue(Why.of("Día ${"ABC"[d]} · Full Body", ui, false).any { it.title == "Por qué va aquí" }, "$d $id")
+        } }
+        SpanishGuides.alternatives.values.flatten().forEach { assertTrue(it in catalog, it); assertNotNull(SpanishGuides.name(it), it) }
     }
 }

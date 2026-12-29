@@ -89,7 +89,7 @@ class ScreensTest {
     @Test fun s08() = guided("08_reserva", done(a, 3), GuidedState(Phase.REST, question = Question.RESERVE, restTotal = 120), 113)
     @Test fun s09() = guided("09_descanso_aproximar", done(a, 3), GuidedState(Phase.REST, restTotal = 120, kg = 50.0), 108)
     @Test fun s10() = guided("10_descanso", done(a, 5), GuidedState(Phase.REST, restTotal = 60, kg = 50.0), 41)
-    @Test fun s11() = guided("11_final", done(a, 16), GuidedState(Phase.DONE))
+    @Test fun s11() = guided("11_final", done(a, 14), GuidedState(Phase.DONE))
 
     private fun sheet(name: String, content: @Composable ColumnScope.() -> Unit) = shot(name) {
         Surface(color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxSize()) { Column(Modifier.padding(22.dp), content = content) }
@@ -100,7 +100,7 @@ class ScreensTest {
     }
     @Test fun s14() = sheet("14_como") { HowTo(a[1]) }
     @Test fun s15() = sheet("15_resultados") {
-        WorkoutSummaryCard(WorkoutSummary(16, 16, 124, 6, 5, listOf(PersonalRecord("Press inclinado con mancuernas", "42.5 kg × 8")), listOf("Sentadilla hack (máquina)"), emptyList()))
+        WorkoutSummaryCard(WorkoutSummary(14, 14, 108, 6, 5, listOf(PersonalRecord("Press inclinado con mancuernas", "42.5 kg × 8")), listOf("Sentadilla hack (máquina)"), emptyList()))
     }
     @Test @Config(sdk = [35], application = Application::class, qualifiers = "es-w360dp-h640dp-night-xhdpi", fontScale = 1.3f)
     fun s16() = guided("16_letra_grande", done(a, 2), GuidedState(Phase.SET, target = up, kg = 42.5))
@@ -121,7 +121,11 @@ class ScreensTest {
         HomeScreenContent({}, {}, routines, null, false, {}, scope, {}, { _, _ -> }, {}, nextRoutine = routines[1], daysSinceLastWorkout = 0, planUpdateAvailable = true)
     }
     @Test fun s19() = full("19_resultados_completo") { scope ->
-        BeforeSavingScreenContent({}, {}, {}, {}, {}, done(a, 16), routines[0], routines[0], Weight.kilograms(4960.0), false, false, scope, false, false, {}, {}, {}, {}, {}, {},
-            WorkoutSummary(16, 16, 124, 6, 5, listOf(PersonalRecord("Press inclinado con mancuernas", "22.5 kg × 8")), listOf("Sentadilla hack (máquina)"), emptyList()))
+        BeforeSavingScreenContent({}, {}, {}, {}, {}, done(a, 14), routines[0], routines[0], Weight.kilograms(4960.0), false, false, scope, false, false, {}, {}, {}, {}, {}, {},
+            WorkoutSummary(14, 14, 108, 6, 5, listOf(PersonalRecord("Press inclinado con mancuernas", "22.5 kg × 8")), listOf("Sentadilla hack (máquina)"), emptyList()))
     }
+    @Test fun s20() = guided("20_dia_b", day(1), GuidedState(Phase.PREVIEW))
+    @Test fun s21() = guided("21_dia_c", day(2), GuidedState(Phase.PREVIEW))
+    @Test fun s22() = guided("22_hombro", day(1), GuidedState(Phase.SET, target = coach.firstSet(6..8, 1..2, emptyList(), null)))
+    @Test fun s23() = sheet("23_cambios") { PlanChanges() }
 }

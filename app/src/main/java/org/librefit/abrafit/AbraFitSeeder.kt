@@ -20,20 +20,21 @@ import org.librefit.models.Weight
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Abraham's Full Body A-B-C, version 2. The reason for every position is in [Why].
+ * Abraham's Full Body A-B-C, version 3. It uses only the exercises of his own
+ * routine ("Rutina de Hipertrofia Pro"), all of them at least once a week. The reason for every position is in [Why].
  *
  * Rules: each day a different muscle goes first; compounds before the isolations that share their
  * muscles; supersets pair opposite or unrelated muscles; no leg press or deadlift, and rows are
  * always supported. Superset pairs live in the notes ("Superserie A1") and in the rest time: 60 s
  * to change exercise, 120 s to repeat. "Prioridad" marks what grows in the long session.
  *
- * Direct sets per week (normal / long): chest 8/11, back 8/11, side delts 6/9, quads 6, hamstrings 4,
- * glutes 4, biceps 4, triceps 4, calves 4.
+ * Direct sets per week (normal / long): chest 6/9, back 10/15, side delts 4/6, shoulder press 2/3,
+ * rear delts 2, quads 4, hamstrings 4/5, glutes 2 plus abductor 2, adductor 2, biceps 4, triceps 4, calves 4.
  */
 object AbraFitSeeder {
 
     /** Raise it when the A-B-C routines change: the app then offers the update. */
-    const val PLAN_VERSION = 2
+    const val PLAN_VERSION = 3
 
     private data class Item(
         val id: String,
@@ -57,31 +58,30 @@ object AbraFitSeeder {
         Item("Side_Lateral_Raise", ISOLATION, "Superserie B2", 120, "Sube hasta el hombro, sin impulso.", priority = true),
         Item("Cable_Rope_Overhead_Triceps_Extension", ISOLATION, "Superserie C1", 60, "Codos arriba y quietos."),
         Item("Standing_Calf_Raises", ISOLATION, "Superserie C2", 120, "Pausa de 1 segundo abajo."),
-        Item("Pallof_Press", "10–12 reps por lado · RIR 1–2", "Sola", 90, "No dejes que la polea te gire."),
     )
 
     private val dayB = "Día B · Full Body" to listOf(
-        Item("Barbell_Bench_Press_-_Medium_Grip", COMPOUND, "Superserie A1", 60, "Omóplatos juntos y pies firmes.", priority = true),
+        Item("Machine_Shoulder_Military_Press", COMPOUND, "Superserie A1", 60, "Espalda pegada al respaldo; no la arquees.", priority = true),
         Item("Wide-Grip_Lat_Pulldown", COMPOUND, "Superserie A2", 120, "Lleva los codos hacia abajo, sin echarte atrás.", priority = true),
         Item("Barbell_Hip_Thrust", COMPOUND, "Sola", 180, "Barbilla al pecho y costillas abajo; no arquees la espalda."),
-        Item("Leg_Extensions", ISOLATION, "Superserie B1", 60, "Aprieta 1 segundo arriba.", priority = true),
-        Item("Side_Lateral_Raise", ISOLATION, "Superserie B2", 120, "Sube hasta el hombro, sin impulso.", priority = true),
-        Item("Butterfly", ISOLATION, "Superserie C1", 60, "Codos un poco doblados todo el tiempo."),
-        Item("Seated_Cable_Rows", COMPOUND, "Superserie C2", 120, "Torso quieto; no te balancees."),
-        Item("Incline_Dumbbell_Curl", ISOLATION, "Superserie D1", 60, "Deja el brazo colgar detrás del cuerpo."),
-        Item("Cable_Rear_Delt_Fly", ISOLATION, "Superserie D2", 120, "Poco peso y brazos casi estirados."),
+        Item("Butterfly", ISOLATION, "Superserie B1", 60, "Codos un poco doblados todo el tiempo.", priority = true),
+        Item("Leverage_Iso_Row", COMPOUND, "Superserie B2", 120, "Pecho pegado al apoyo.", priority = true),
+        Item("Incline_Dumbbell_Curl", ISOLATION, "Superserie C1", 60, "Deja el brazo colgar detrás del cuerpo."),
+        Item("Cable_Rear_Delt_Fly", ISOLATION, "Superserie C2", 120, "Poco peso y brazos casi estirados."),
+        Item("Thigh_Adductor", ISOLATION, "Superserie D1", 60, "Cierra lento y regresa controlando."),
+        Item("Thigh_Abductor", ISOLATION, "Superserie D2", 120, "Abre sin despegar la espalda."),
     )
 
     private val dayC = "Día C · Full Body" to listOf(
-        Item("Barbell_Hip_Thrust", COMPOUND, "Sola", 180, "Barbilla al pecho y costillas abajo; no arquees la espalda."),
-        Item("One-Arm_Dumbbell_Row", "6–8 reps por lado · RIR 1–2", "Superserie A1", 60, "Mano y rodilla en el banco.", priority = true),
-        Item("Leverage_Chest_Press", COMPOUND, "Superserie A2", 120, "Manijas a la mitad del pecho.", priority = true),
+        Item("Incline_Dumbbell_Press", COMPOUND, "Superserie A1", 60, "Codos a 45° del cuerpo.", priority = true),
+        Item("V-Bar_Pulldown", COMPOUND, "Superserie A2", 120, "Palmas viéndose; codos hacia abajo.", priority = true),
         Item("Leg_Extensions", ISOLATION, "Superserie B1", 60, "Aprieta 1 segundo arriba."),
         Item("Seated_Leg_Curl", ISOLATION, "Superserie B2", 120, "Cadera pegada al asiento y baja lento."),
-        Item("Side_Lateral_Raise", ISOLATION, "Superserie C1", 60, "Sube hasta el hombro, sin impulso.", priority = true),
-        Item("Hammer_Curls", ISOLATION, "Superserie C2", 120, "Codos pegados al cuerpo.", priority = true),
-        Item("Cable_Rope_Overhead_Triceps_Extension", ISOLATION, "Superserie D1", 60, "Codos arriba y quietos."),
-        Item("Standing_Calf_Raises", ISOLATION, "Superserie D2", 120, "Pausa de 1 segundo abajo."),
+        Item("Standing_Low-Pulley_Deltoid_Raise", "8–12 reps por lado · RIR 0–1", "Superserie C1", 60, "Sube hasta el hombro, sin impulso.", priority = true),
+        Item("One-Arm_Dumbbell_Row", "6–8 reps por lado · RIR 1–2", "Superserie C2", 120, "Mano y rodilla en el banco.", priority = true),
+        Item("Triceps_Pushdown", ISOLATION, "Superserie D1", 60, "Codos pegados al cuerpo."),
+        Item("Hammer_Curls", ISOLATION, "Superserie D2", 120, "Codos pegados al cuerpo."),
+        Item("Standing_Calf_Raises", ISOLATION, "Sola", 90, "Pausa de 1 segundo abajo."),
     )
 
     private const val BEGINNER_COMPOUND = "10–12 reps · RIR 2–3"

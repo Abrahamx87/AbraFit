@@ -89,14 +89,14 @@ fun PlanUpdateCard(onAccept: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            "Tu rutina tiene mejoras", Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+            "Tus ejercicios ya están listos", Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onPrimaryContainer
         )
         TextButton(onClick = { open = true }) { Text("Ver", fontSize = 16.sp, fontWeight = FontWeight.Bold) }
     }
     if (open) AlertDialog(
         onDismissRequest = { open = false },
-        title = { Text("Mejoras a tus días A, B y C") },
+        title = { Text("Cambios a tus días A, B y C") },
         text = { PlanChanges() },
         confirmButton = { TextButton(onClick = { open = false; onAccept() }) { Text("Aplicar") } },
         dismissButton = { TextButton(onClick = { open = false }) { Text("Ahora no") } }
@@ -104,13 +104,12 @@ fun PlanUpdateCard(onAccept: () -> Unit) {
 }
 
 @Composable
-private fun PlanChanges() = Column {
+internal fun PlanChanges() = Column {
     listOf(
-        "Pecho tres días en vez de dos.",
-        "Laterales los tres días.",
-        "Las superseries juntan músculos opuestos, como press con remo.",
-        "Cada día empieza un músculo distinto.",
-        "El abdomen va al final para que proteja tu espalda cuando cargas.",
+        "El Día A trae los mismos 7 ejercicios que ya hiciste.",
+        "B y C traen todos los que faltaban de tu rutina: press de hombro, laterales en polea, tríceps normal, jalón neutro, remo en máquina, aductor, abductor y más.",
+        "Salen press de banca, press de pecho en máquina y Pallof.",
+        "Las superseries juntan músculos que no se estorban.",
     ).forEach { Text(it, Modifier.padding(vertical = 5.dp), fontSize = 16.sp, lineHeight = 22.sp) }
     Text(
         "Cambia los ejercicios de esos tres días. Tu historial y tus pesos se conservan.",
